@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+
+  html,
+  body {
+    @apply h-full;
+  }
+
+  body {
+    @apply text-[14px] leading-relaxed;
+  }
+
+  button {
+    @apply cursor-pointer border-none bg-transparent;
+  }
+}
+
+@layer utilities {
+  .mono {
+    @apply font-mono tabular-nums;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  @apply w-[10px] h-[10px];
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-[#D2D8D3] rounded-[20px] border-[3px] border-paper;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-[#BDC5BF];
+}

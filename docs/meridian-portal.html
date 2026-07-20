@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meridian — Clinic Portal (Prototype)</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;450;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root{
+  --paper:#F5F6F4;
+  --surface:#FFFFFF;
+  --ink:#16211C;
+  --muted:#667069;
+  --faint:#8A928C;
+  --line:#E4E8E4;
+  --line-soft:#EEF1EE;
+  --jade:#1F5C4D;
+  --jade-deep:#163F35;
+  --jade-soft:#E7F0EB;
+  --jade-tint:#F1F6F3;
+  --amber:#A96C1E;
+  --amber-soft:#F7ECD8;
+  --red:#AB3E33;
+  --red-soft:#F7E4E1;
+  --blue:#356686;
+  --blue-soft:#E5EEF3;
+  --radius:14px;
+  --radius-sm:9px;
+  --shadow:0 1px 2px rgba(22,33,28,.04), 0 8px 24px -12px rgba(22,33,28,.14);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  font-size:14px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.mono{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+
+/* ---------- Shell ---------- */
+.app{display:grid;grid-template-columns:238px 1fr;height:100vh;overflow:hidden}
+
+/* ---------- Sidebar ---------- */
+.sidebar{
+  background:var(--jade-deep);
+  color:#DDE7E1;
+  display:flex;flex-direction:column;
+  padding:22px 16px;
+}
+.brand{display:flex;align-items:center;gap:11px;padding:0 6px 4px}
+.brand-mark{
+  width:34px;height:34px;border-radius:9px;flex:none;
+  background:linear-gradient(145deg,#3C8E77,#1F5C4D);
+  display:grid;place-items:center;position:relative;
+}
+.brand-mark svg{width:20px;height:20px}
+.brand-name{font-family:'Bricolage Grotesque';font-weight:700;font-size:19px;color:#fff;letter-spacing:-.02em;line-height:1}
+.brand-sub{font-size:11px;color:#8FB0A4;margin-top:2px}
+
+.nav{margin-top:26px;display:flex;flex-direction:column;gap:2px}
+.nav-label{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:#6E9084;padding:0 10px 8px;font-weight:600}
+.nav-item{
+  display:flex;align-items:center;gap:11px;
+  padding:9px 11px;border-radius:9px;
+  color:#B9CDC4;font-weight:500;font-size:13.5px;
+  transition:background .15s,color .15s;text-align:left;width:100%;
+}
+.nav-item svg{width:18px;height:18px;flex:none;opacity:.85}
+.nav-item:hover{background:rgba(255,255,255,.06);color:#EAF2EE}
+.nav-item.active{background:var(--jade);color:#fff}
+.nav-item.active svg{opacity:1}
+.nav-badge{margin-left:auto;background:var(--amber);color:#fff;font-size:11px;font-weight:600;padding:1px 7px;border-radius:20px;font-family:'IBM Plex Mono',monospace}
+
+.side-spacer{flex:1}
+.demo-tag{
+  border:1px dashed #4C7266;border-radius:10px;
+  padding:11px 12px;font-size:11.5px;color:#9BBAAE;line-height:1.45;
+}
+.demo-tag b{color:#CFE0D8;font-weight:600;display:block;font-size:12px;margin-bottom:2px}
+
+/* ---------- Main ---------- */
+.main{overflow-y:auto;display:flex;flex-direction:column}
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(245,246,244,.86);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+  padding:15px 30px;display:flex;align-items:center;gap:18px;
+}
+.topbar-date{font-family:'Bricolage Grotesque';font-weight:600;font-size:16px;letter-spacing:-.01em}
+.topbar-date span{color:var(--faint);font-weight:400;margin-left:8px;font-family:'Inter'}
+.search{
+  margin-left:auto;position:relative;
+}
+.search input{
+  width:230px;padding:8px 12px 8px 34px;border:1px solid var(--line);
+  border-radius:9px;background:var(--surface);font-size:13px;color:var(--ink);outline:none;
+  transition:border-color .15s, box-shadow .15s;
+}
+.search input:focus{border-color:var(--jade);box-shadow:0 0 0 3px var(--jade-soft)}
+.search svg{position:absolute;left:11px;top:9px;width:16px;height:16px;color:var(--faint)}
+.provider{display:flex;align-items:center;gap:9px}
+.avatar{width:33px;height:33px;border-radius:50%;background:var(--jade);color:#fff;display:grid;place-items:center;font-weight:600;font-size:13px}
+.provider-name{font-size:13px;font-weight:600;line-height:1.2}
+.provider-role{font-size:11.5px;color:var(--faint)}
+
+.view{padding:26px 30px 60px;display:none;animation:fade .25s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.view-head{margin-bottom:20px}
+.view-title{font-family:'Bricolage Grotesque';font-weight:700;font-size:25px;letter-spacing:-.02em}
+.view-sub{color:var(--muted);font-size:13.5px;margin-top:3px}
+
+/* ---------- Day glance strip ---------- */
+.glance{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+.glance-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);
+  padding:13px 15px;display:flex;flex-direction:column;gap:2px;
+}
+.glance-num{font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:500;letter-spacing:-.02em}
+.glance-lbl{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.dot{width:7px;height:7px;border-radius:50%;flex:none}
+.dot.amber{background:var(--amber)} .dot.red{background:var(--red)} .dot.jade{background:var(--jade)} .dot.blue{background:var(--blue)}
+
+/* ---------- Dashboard grid ---------- */
+.dash{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:20px;align-items:start}
+@media(max-width:1080px){.dash{grid-template-columns:1fr}.glance{grid-template-columns:repeat(2,1fr)}}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.panel-head{padding:15px 18px;border-bottom:1px solid var(--line-soft);display:flex;align-items:center;justify-content:space-between}
+.panel-title{font-weight:600;font-size:14.5px;display:flex;align-items:center;gap:8px}
+.panel-title .count{color:var(--faint);font-weight:400}
+
+/* schedule list */
+.sched{display:flex;flex-direction:column}
+.appt{
+  display:grid;grid-template-columns:60px 1fr auto;gap:14px;align-items:center;
+  padding:13px 18px;border-bottom:1px solid var(--line-soft);cursor:pointer;
+  transition:background .12s;position:relative;text-align:left;width:100%;
+}
+.appt:last-child{border-bottom:none}
+.appt:hover{background:var(--jade-tint)}
+.appt.sel{background:var(--jade-soft)}
+.appt.sel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--jade)}
+.appt-time{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted);font-weight:500}
+.appt-name{font-weight:600;font-size:14px}
+.appt-svc{font-size:12.5px;color:var(--muted);margin-top:1px}
+.appt-flags{display:flex;gap:5px;justify-content:flex-end;flex-wrap:wrap;max-width:150px}
+
+.chip{font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.chip.amber{background:var(--amber-soft);color:var(--amber)}
+.chip.red{background:var(--red-soft);color:var(--red)}
+.chip.jade{background:var(--jade-soft);color:var(--jade)}
+.chip.blue{background:var(--blue-soft);color:var(--blue)}
+.chip.grey{background:#EFF1EF;color:var(--muted)}
+
+/* patient detail */
+.detail{position:sticky;top:82px}
+.detail-empty{
+  padding:50px 26px;text-align:center;color:var(--faint);
+}
+.detail-empty svg{width:40px;height:40px;margin:0 auto 12px;color:var(--line);display:block}
+.detail-empty b{color:var(--muted);font-weight:600;display:block;margin-bottom:3px;font-size:14px}
+
+.pt-head{padding:18px;border-bottom:1px solid var(--line-soft)}
+.pt-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.pt-name{font-family:'Bricolage Grotesque';font-weight:700;font-size:20px;letter-spacing:-.02em}
+.pt-meta{font-size:12.5px;color:var(--muted);margin-top:2px}
+.pt-alerts{display:flex;flex-direction:column;gap:7px;margin-top:14px}
+.alert-row{display:flex;align-items:flex-start;gap:9px;padding:9px 11px;border-radius:9px;font-size:12.5px;line-height:1.4}
+.alert-row.amber{background:var(--amber-soft);color:#734710}
+.alert-row.red{background:var(--red-soft);color:#7A2B22}
+.alert-row svg{width:15px;height:15px;flex:none;margin-top:1px}
+
+.pt-sections{padding:6px 18px 18px}
+.sec{padding:14px 0;border-bottom:1px solid var(--line-soft)}
+.sec:last-child{border-bottom:none}
+.sec-label{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);font-weight:600;margin-bottom:9px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:3px 0;font-size:13px}
+.kv .k{color:var(--muted)}
+.kv .v{font-weight:500;text-align:right}
+.v.mono{font-family:'IBM Plex Mono',monospace}
+
+.bar{height:7px;border-radius:20px;background:var(--line-soft);overflow:hidden;margin:8px 0 6px}
+.bar-fill{height:100%;border-radius:20px;background:var(--jade)}
+.bar-fill.amber{background:var(--amber)} .bar-fill.red{background:var(--red)}
+.visit-nums{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.visit-nums b{color:var(--ink)}
+
+.cpt-list{display:flex;flex-direction:column;gap:6px}
+.cpt{display:flex;align-items:center;gap:10px;font-size:13px}
+.cpt-code{font-family:'IBM Plex Mono',monospace;font-weight:500;background:var(--jade-tint);color:var(--jade);padding:2px 7px;border-radius:6px;font-size:12px}
+
+.note-box{background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:12.5px;color:var(--muted);line-height:1.5}
+
+/* ---------- Inbox ---------- */
+.inbox{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:20px;align-items:start}
+@media(max-width:1080px){.inbox{grid-template-columns:1fr}}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.fbtn{padding:6px 13px;border:1px solid var(--line);border-radius:20px;background:var(--surface);font-size:12.5px;font-weight:500;color:var(--muted);transition:all .12s}
+.fbtn:hover{border-color:var(--jade)}
+.fbtn.active{background:var(--jade);border-color:var(--jade);color:#fff}
+
+.mail{
+  display:flex;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line-soft);cursor:pointer;
+  transition:background .12s;position:relative;text-align:left;width:100%;align-items:flex-start;
+}
+.mail:hover{background:var(--jade-tint)}
+.mail.sel{background:var(--jade-soft)}
+.mail.sel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--jade)}
+.mail.unread .mail-subj{font-weight:700}
+.prio-bar{width:3px;border-radius:3px;flex:none;align-self:stretch}
+.prio-bar.high{background:var(--amber)} .prio-bar.med{background:var(--blue)} .prio-bar.low{background:var(--line)}
+.mail-body{flex:1;min-width:0}
+.mail-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.mail-from{font-weight:600;font-size:13.5px}
+.mail-time{font-size:11.5px;color:var(--faint);white-space:nowrap;font-family:'IBM Plex Mono',monospace}
+.mail-subj{font-size:13px;margin:2px 0 3px}
+.mail-snip{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mail-tags{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap}
+.mail-reminder{font-size:11.5px;color:var(--amber);margin-top:6px;display:flex;align-items:center;gap:5px}
+.mail-reminder svg{width:12px;height:12px}
+
+/* reading pane */
+.reader{position:sticky;top:82px}
+.reader-empty{padding:60px 26px;text-align:center;color:var(--faint)}
+.reader-empty svg{width:38px;height:38px;color:var(--line);margin:0 auto 12px;display:block}
+.rd-head{padding:18px;border-bottom:1px solid var(--line-soft)}
+.rd-subj{font-family:'Bricolage Grotesque';font-weight:700;font-size:18px;letter-spacing:-.01em;line-height:1.25}
+.rd-from{font-size:12.5px;color:var(--muted);margin-top:6px}
+.rd-tags{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.rd-ai{margin:14px 18px 0;background:var(--jade-tint);border:1px solid var(--jade-soft);border-radius:10px;padding:12px 14px}
+.rd-ai-label{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--jade);font-weight:600;display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.rd-ai-label svg{width:13px;height:13px}
+.rd-ai p{font-size:12.5px;color:#3d514a;line-height:1.5}
+.rd-body{padding:16px 18px;font-size:13.5px;color:#2c3831;line-height:1.6}
+.rd-actions{padding:14px 18px;border-top:1px solid var(--line-soft);display:flex;flex-direction:column;gap:12px}
+.action-row{display:flex;gap:8px;flex-wrap:wrap}
+.act{padding:8px 13px;border-radius:9px;font-size:12.5px;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:flex;align-items:center;gap:6px;transition:all .12s}
+.act svg{width:15px;height:15px}
+.act:hover{border-color:var(--jade);color:var(--jade)}
+.act.on{background:var(--jade);border-color:var(--jade);color:#fff}
+.act.on-amber{background:var(--amber);border-color:var(--amber);color:#fff}
+.rd-note label{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);font-weight:600}
+.rd-note textarea{
+  width:100%;margin-top:6px;border:1px solid var(--line);border-radius:9px;padding:9px 11px;
+  font-family:'Inter';font-size:13px;resize:vertical;min-height:58px;outline:none;color:var(--ink);background:var(--paper);
+}
+.rd-note textarea:focus{border-color:var(--jade);box-shadow:0 0 0 3px var(--jade-soft)}
+
+/* ---------- Insurance assistant ---------- */
+.ins{display:grid;grid-template-columns:250px minmax(0,1fr);gap:20px;align-items:start;height:calc(100vh - 220px);min-height:480px}
+@media(max-width:1080px){.ins{grid-template-columns:1fr;height:auto}}
+.suggest-title{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);font-weight:600;margin:4px 4px 10px}
+.suggest{display:flex;flex-direction:column;gap:8px}
+.sug{
+  text-align:left;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:var(--surface);
+  font-size:12.5px;color:var(--ink);line-height:1.4;transition:all .12s;
+}
+.sug:hover{border-color:var(--jade);background:var(--jade-tint)}
+
+.chat{display:flex;flex-direction:column;height:100%;min-height:480px}
+.chat-scroll{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:18px}
+.msg{display:flex;gap:11px;max-width:92%}
+.msg.user{align-self:flex-end;flex-direction:row-reverse}
+.msg-ava{width:28px;height:28px;border-radius:8px;flex:none;display:grid;place-items:center;font-size:12px;font-weight:600}
+.msg.ai .msg-ava{background:var(--jade);color:#fff}
+.msg.user .msg-ava{background:#D9DED9;color:var(--ink)}
+.msg-bubble{padding:12px 14px;border-radius:13px;font-size:13.5px;line-height:1.55}
+.msg.ai .msg-bubble{background:var(--surface);border:1px solid var(--line);border-top-left-radius:4px}
+.msg.user .msg-bubble{background:var(--jade);color:#fff;border-top-right-radius:4px}
+.msg-bubble p+p{margin-top:9px}
+.msg-bubble ul{margin:8px 0 0;padding-left:18px}
+.msg-bubble li{margin-bottom:5px}
+.sources{margin-top:12px;padding-top:11px;border-top:1px solid var(--line-soft)}
+.sources-label{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);font-weight:600;margin-bottom:7px;display:flex;align-items:center;gap:6px}
+.sources-label svg{width:12px;height:12px}
+.src{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--jade);padding:3px 0}
+.src svg{width:13px;height:13px;flex:none}
+.disclaimer{font-size:11.5px;color:var(--faint);font-style:italic;margin-top:10px;padding-top:9px;border-top:1px dashed var(--line)}
+
+.chat-input{padding:14px 18px;border-top:1px solid var(--line);display:flex;gap:10px}
+.chat-input input{flex:1;border:1px solid var(--line);border-radius:11px;padding:11px 14px;font-family:'Inter';font-size:13.5px;outline:none;color:var(--ink)}
+.chat-input input:focus{border-color:var(--jade);box-shadow:0 0 0 3px var(--jade-soft)}
+.send{width:42px;border-radius:11px;background:var(--jade);color:#fff;display:grid;place-items:center;flex:none;transition:background .12s}
+.send:hover{background:var(--jade-deep)}
+.send svg{width:18px;height:18px}
+.typing{display:flex;gap:4px;padding:4px 0}
+.typing span{width:7px;height:7px;border-radius:50%;background:var(--faint);animation:blink 1.3s infinite}
+.typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,60%,100%{opacity:.3}30%{opacity:1}}
+
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:#D2D8D3;border-radius:20px;border:3px solid var(--paper)}
+::-webkit-scrollbar-thumb:hover{background:#BDC5BF}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18"/><path d="M12 3l3.5 3.5M12 3L8.5 6.5"/><circle cx="12" cy="12" r="2.4" fill="#fff" stroke="none"/><path d="M12 21l3.5-3.5M12 21l-3.5-3.5"/></svg>
+      </div>
+      <div>
+        <div class="brand-name">Meridian</div>
+        <div class="brand-sub">Riverbend Acupuncture</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-label">Clinic</div>
+      <button class="nav-item active" data-view="dash">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="12" width="11" height="8" rx="1"/><path d="M18 12v8M22 12v8" opacity="0"/><rect x="17" y="12" width="4" height="8" rx="1"/></svg>
+        Today
+      </button>
+      <button class="nav-item" data-view="inbox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        Inbox
+        <span class="nav-badge" id="inboxBadge">4</span>
+      </button>
+      <button class="nav-item" data-view="ins">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9.5 12l1.8 1.8L15 10"/></svg>
+        Insurance
+      </button>
+    </nav>
+
+    <div class="side-spacer"></div>
+    <div class="demo-tag">
+      <b>Prototype · Synthetic data</b>
+      No real patients or PHI. Every record below is fabricated for demonstration.
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-date">Today <span>Saturday, July 19</span></div>
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+        <input placeholder="Search patients, claims…">
+      </div>
+      <div class="provider">
+        <div class="avatar">DL</div>
+        <div>
+          <div class="provider-name">Dr. Diane Lau</div>
+          <div class="provider-role">L.Ac. · Owner</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== DASHBOARD ===== -->
+    <section class="view active" id="view-dash">
+      <div class="view-head">
+        <div class="view-title">Today at a glance</div>
+        <div class="view-sub">6 appointments · select a patient to see everything in one place</div>
+      </div>
+
+      <div class="glance">
+        <div class="glance-card"><div class="glance-num">6</div><div class="glance-lbl"><span class="dot jade"></span>Visits today</div></div>
+        <div class="glance-card"><div class="glance-num">$140</div><div class="glance-lbl"><span class="dot amber"></span>Balance to collect</div></div>
+        <div class="glance-card"><div class="glance-num">2</div><div class="glance-lbl"><span class="dot red"></span>Auth / docs alerts</div></div>
+        <div class="glance-card"><div class="glance-num">1</div><div class="glance-lbl"><span class="dot blue"></span>Intake pending</div></div>
+      </div>
+
+      <div class="dash">
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">Today's schedule <span class="count">· 6</span></div>
+          </div>
+          <div class="sched" id="schedList"></div>
+        </div>
+
+        <div class="panel detail" id="detailPanel">
+          <div class="detail-empty">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
+            <b>Select a patient</b>
+            Insurance, payments, visits, documentation and alerts — all here.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== INBOX ===== -->
+    <section class="view" id="view-inbox">
+      <div class="view-head">
+        <div class="view-title">Inbox</div>
+        <div class="view-sub">Auto-triaged. Insurance &amp; billing surface first — mark reply status and set reminders.</div>
+      </div>
+      <div class="filters" id="mailFilters">
+        <button class="fbtn active" data-filter="all">All</button>
+        <button class="fbtn" data-filter="Insurance">Insurance</button>
+        <button class="fbtn" data-filter="Billing">Billing</button>
+        <button class="fbtn" data-filter="Informational">Informational</button>
+        <button class="fbtn" data-filter="needs">Needs reply</button>
+      </div>
+      <div class="inbox">
+        <div class="panel">
+          <div class="sched" id="mailList"></div>
+        </div>
+        <div class="panel reader" id="readerPanel">
+          <div class="reader-empty">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            Select an email to read and triage.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== INSURANCE ASSISTANT ===== -->
+    <section class="view" id="view-ins">
+      <div class="view-head">
+        <div class="view-title">Insurance assistant</div>
+        <div class="view-sub">Grounded in payer policies &amp; billing rules. Answers cite their source — this is decision support, not automation.</div>
+      </div>
+      <div class="ins">
+        <div>
+          <div class="suggest-title">Try asking</div>
+          <div class="suggest" id="suggestList"></div>
+        </div>
+        <div class="panel chat">
+          <div class="chat-scroll" id="chatScroll"></div>
+          <div class="chat-input">
+            <input id="chatInput" placeholder="Ask about coverage, auth, or billing…" autocomplete="off">
+            <button class="send" id="chatSend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+/* ============ SYNTHETIC DATA (no PHI) ============ */
+const patients = [
+  {id:'p1',time:'9:00',name:'Maria Alvarez',meta:'F · 54 · Chronic low back pain',svc:'Follow-up · acupuncture',
+   flags:[{t:'Auth expiring',c:'amber'}],
+   alerts:[{c:'amber',t:'Authorization expires Aug 2 — 4 visits left. Submit ASH re-auth if care continues.'}],
+   payer:'Aetna (managed by ASH)',member:'W••••4821',plan:'PPO · acupuncture rider',network:'In-network',
+   auth:{done:8,total:12,exp:'Aug 2, 2026',status:'amber'},
+   pay:{balance:'$0.00',copay:'$25.00',last:'Jul 11 · $25.00'},
+   pkg:{name:'Authorized course',done:8,total:12,c:'amber'},
+   docs:[{t:'Intake complete',ok:true},{t:'Treatment plan on file',ok:true},{t:'SOAP notes current',ok:true}],
+   cpt:[{code:'97810',d:'Acupuncture, initial 15 min'},{code:'97811',d:'Each additional 15 min ×2'}],
+   note:'Prefers early appts. Responding well to lumbar protocol; reassess ROM at visit 10.'},
+
+  {id:'p2',time:'9:45',name:'James Okafor',meta:'M · 61 · New patient',svc:'Initial evaluation',
+   flags:[{t:'Intake pending',c:'blue'},{t:'Medicare',c:'grey'}],
+   alerts:[{c:'amber',t:'Intake form not yet submitted in PracticeQ. Medicare covers acupuncture only for chronic low back pain — confirm eligibility before treating.'}],
+   payer:'Medicare (Novitas)',member:'1EG4••••MK72',plan:'Part B',network:'Accepts assignment',
+   auth:{done:0,total:12,exp:'90-day window',status:'jade'},
+   pay:{balance:'$0.00',copay:'20% coinsurance',last:'—'},
+   pkg:{name:'cLBP course (Medicare cap)',done:0,total:12,c:'jade'},
+   docs:[{t:'Intake complete',ok:false},{t:'Chronic LBP documented',ok:false},{t:'Treatment plan on file',ok:false}],
+   cpt:[{code:'97810',d:'Acupuncture, initial 15 min'},{code:'20560',d:'Needle insertion, 1–2 muscles'}],
+   note:'Referred by Dr. Ruiz. Verify 12-visit / 90-day Medicare limit applies from first covered session.'},
+
+  {id:'p3',time:'10:30',name:'Priya Nair',meta:'F · 38 · Chronic migraine',svc:'Follow-up · acupuncture',
+   flags:[{t:'$140 due',c:'amber'}],
+   alerts:[{c:'amber',t:'Outstanding balance $140.00 across last 2 visits. Collect at check-out.'}],
+   payer:'Blue Cross Blue Shield PPO',member:'XYZ••••0093',plan:'PPO',network:'In-network',
+   auth:{done:0,total:0,exp:'No auth required',status:'jade'},
+   pay:{balance:'$140.00',copay:'$40.00',last:'Jun 20 · $40.00'},
+   pkg:{name:'Annual visit cap',done:11,total:20,c:'jade'},
+   docs:[{t:'Intake complete',ok:true},{t:'Treatment plan on file',ok:true},{t:'SOAP notes current',ok:true}],
+   cpt:[{code:'97810',d:'Acupuncture, initial 15 min'},{code:'97811',d:'Each additional 15 min'}],
+   note:'20 visits/yr cap — 9 remaining. Migraine frequency down from 12→5 days/mo.'},
+
+  {id:'p4',time:'11:15',name:'Daniel Cho',meta:'M · 45 · Cervical strain',svc:'Follow-up · acupuncture',
+   flags:[{t:'Re-auth needed',c:'red'}],
+   alerts:[{c:'red',t:'Authorization exhausted — 6 of 6 visits used. Do not bill further visits until re-auth is approved by Optum.'}],
+   payer:'UnitedHealthcare (Optum)',member:'UHC••••5540',plan:'HMO',network:'In-network',
+   auth:{done:6,total:6,exp:'Closed',status:'red'},
+   pay:{balance:'$0.00',copay:'$40.00',last:'Jul 5 · $40.00'},
+   pkg:{name:'Authorized course',done:6,total:6,c:'red'},
+   docs:[{t:'Intake complete',ok:true},{t:'Treatment plan on file',ok:true},{t:'Re-auth request',ok:false}],
+   cpt:[{code:'97810',d:'Acupuncture, initial 15 min'},{code:'97814',d:'Electroacupuncture, add\'l 15 min'}],
+   note:'Submit continued-care request with updated outcome measures today.'},
+
+  {id:'p5',time:'1:00',name:'Sofia Rossi',meta:'F · 29 · Wellness',svc:'Cupping + acupuncture',
+   flags:[{t:'Self-pay',c:'grey'},{t:'Paid',c:'jade'}],
+   alerts:[],
+   payer:'Self-pay',member:'—',plan:'Cash package',network:'—',
+   auth:{done:0,total:0,exp:'N/A',status:'jade'},
+   pay:{balance:'$0.00',copay:'Package prepaid',last:'Jul 1 · $450.00 (10-pk)'},
+   pkg:{name:'10-session package',done:3,total:10,c:'jade'},
+   docs:[{t:'Intake complete',ok:true},{t:'Consent on file',ok:true}],
+   cpt:[{code:'97810',d:'Acupuncture, initial 15 min'},{code:'97016',d:'Cupping / vasopneumatic'}],
+   note:'Package prepaid — no claim. Focus: stress & sleep.'},
+
+  {id:'p6',time:'1:45',name:'Ethan Brooks',meta:'M · 50 · Sciatica',svc:'Follow-up · acupuncture',
+   flags:[{t:'Note pending',c:'amber'}],
+   alerts:[{c:'amber',t:'SOAP note from Jul 12 visit is still in draft. Sign before submitting the claim.'}],
+   payer:'Cigna (managed by ASH)',member:'CIG••••7712',plan:'PPO · acupuncture rider',network:'In-network',
+   auth:{done:5,total:10,exp:'Sep 15, 2026',status:'jade'},
+   pay:{balance:'$0.00',copay:'$30.00',last:'Jul 12 · $30.00'},
+   pkg:{name:'Authorized course',done:5,total:10,c:'jade'},
+   docs:[{t:'Intake complete',ok:true},{t:'Treatment plan on file',ok:true},{t:'SOAP note (Jul 12)',ok:false}],
+   cpt:[{code:'97810',d:'Acupuncture, initial 15 min'},{code:'97811',d:'Each additional 15 min'}],
+   note:'Straight-leg raise improving. Finish draft note from last visit.'},
+];
+
+const emails = [
+  {id:'m1',from:'Aetna Provider Services',time:'8:12a',subj:'Authorization approved — course of care extended',
+   snip:'Reference #AUTH-448210. Your request for continued acupuncture...',cat:'Insurance',prio:'high',
+   status:'needs',unread:true,ai:'Approval notice — no reply required. Update the patient\'s auth to 12 visits and note the new expiry.',
+   body:'This confirms authorization AUTH-448210 for continued acupuncture treatment. Approved units: 12 visits, valid through Aug 2, 2026. Please retain this reference for claim submission.'},
+
+  {id:'m2',from:'American Specialty Health',time:'7:48a',subj:'Additional documentation required — claim 90231',
+   snip:'We are unable to process claim 90231 until updated clinical...',cat:'Insurance',prio:'high',
+   status:'needs',unread:true,ai:'Action needed: they want updated outcome measures for claim 90231. Attach the latest treatment plan and respond before the 14-day window closes.',
+   body:'Claim 90231 requires additional clinical documentation to support medical necessity. Please submit updated functional outcome measures within 14 days to avoid denial.'},
+
+  {id:'m3',from:'Office Ally (clearinghouse)',time:'7:30a',subj:'Claim rejected — invalid modifier on 97811',
+   snip:'Claim 90244 was rejected at the clearinghouse level...',cat:'Billing',prio:'high',
+   status:'needs',unread:true,ai:'Action needed: 97811 was submitted without the required unit count / modifier. Correct and resubmit — this is a fast fix but blocks payment.',
+   body:'Claim 90244 rejected: procedure 97811 requires a valid units field. Correct the line item and resubmit. No payer adjudication has occurred yet.'},
+
+  {id:'m4',from:'Novitas / Medicare',time:'Yst',subj:'Remittance advice available for download',
+   snip:'Your electronic remittance advice (ERA) for the week of...',cat:'Billing',prio:'high',
+   status:'needs',unread:true,ai:'Review: new ERA posted. Reconcile payments and note any adjustments before month-end close.',
+   body:'An electronic remittance advice is available in your provider portal covering claims processed Jul 7–11. Please reconcile against your billing records.'},
+
+  {id:'m5',from:'PracticeQ',time:'Yst',subj:'New intake submitted — J. Okafor',
+   snip:'A patient has completed their intake package...',cat:'Informational',prio:'med',
+   status:'done',unread:false,ai:'Informational: intake received in PracticeQ for a new patient. Review before their 9:45 visit.',
+   body:'Patient J. Okafor has submitted their intake package. All required forms are complete and viewable in the patient chart within PracticeQ.'},
+
+  {id:'m6',from:'Cigna',time:'Wed',subj:'Explanation of benefits ready',
+   snip:'An EOB is available for a recently processed claim...',cat:'Billing',prio:'med',
+   status:'done',unread:false,ai:'Informational: EOB posted. No action unless the patient responsibility differs from what you expected.',
+   body:'An Explanation of Benefits has been generated for claim 90188. Patient responsibility: $30.00 copay. Allowed amount applied per contract.'},
+
+  {id:'m7',from:'Kingdom Medical Supply',time:'Wed',subj:'Your order has shipped',
+   snip:'Order #KM-7781 (needles, cups) is on its way...',cat:'Informational',prio:'low',
+   status:'done',unread:false,ai:'Informational: supply shipment. No action.',
+   body:'Order #KM-7781 has shipped and is expected Friday. Contents: 5× seirin needle boxes, 1× cupping set.'},
+
+  {id:'m8',from:'Acupuncture Today',time:'Mon',subj:'July issue: new cLBP coverage guidance',
+   snip:'This month: updates to Medicare acupuncture policy and...',cat:'Informational',prio:'low',
+   status:'done',unread:false,ai:'Informational newsletter. Worth a skim for the coverage update, but no action.',
+   body:'In this issue: a breakdown of recent Medicare acupuncture coverage guidance, coding tips, and practice management features.'},
+];
+
+const knowledge = [
+  {q:'Does Medicare cover acupuncture?',
+   keys:['medicare'],
+   a:['<p>Medicare (Part B) covers acupuncture <b>only for chronic low back pain</b> — pain lasting 12+ weeks with no identifiable systemic cause. It is not covered for any other condition.</p>',
+      '<p>Coverage limits:</p><ul><li>Up to <b>12 visits in 90 days</b>.</li><li>Up to <b>8 additional visits</b> if the patient shows improvement — capped at <b>20 per year</b>.</li><li>Treatment must be furnished by a physician or by an eligible auxiliary provider under appropriate supervision rules.</li></ul>'],
+   src:['CMS National Coverage Determination 30.3.3 — Acupuncture for cLBP','Novitas LCD — Acupuncture'],
+   note:'Verify the supervision-and-billing arrangement for your practice type before treating Medicare patients.'},
+
+  {q:'What authorization does an ASH-managed plan need for acupuncture?',
+   keys:['ash','authorization','auth','specialty health'],
+   a:['<p>American Specialty Health (ASH) administers acupuncture benefits for many commercial plans (Aetna, Cigna and others). Typical flow:</p>',
+      '<ul><li>An <b>initial set of visits</b> is usually allowed, after which <b>continued care requires clinical review</b>.</li><li>Submit ASH clinical/outcome forms to extend the course.</li><li>Watch the <b>visit cap and re-auth window</b> — claims past the authorized count are denied.</li></ul>',
+      '<p>For your patients today: Alvarez (Aetna/ASH) has 4 visits left with auth expiring Aug 2, and Brooks (Cigna/ASH) is at 5 of 10.</p>'],
+   src:['ASH Provider Operations Manual (2025)','Aetna Clinical Policy Bulletin — Acupuncture'],
+   note:'Auth counts shown are from synthetic demo data.'},
+
+  {q:'How do I code and bill an acupuncture visit?',
+   keys:['code','coding','bill','cpt','97810','97811','modifier'],
+   a:['<p>Core acupuncture CPT codes:</p><ul><li><b>97810</b> — initial 15 min of 1-on-1 contact (only <b>one</b> initial code per day).</li><li><b>97811</b> — each additional 15 min with re-insertion of needles.</li><li><b>97813 / 97814</b> — the electroacupuncture equivalents.</li></ul>',
+      '<p>Key rules: you <b>cannot</b> bill a manual initial (97810) and an electro initial (97813) on the same day. Bill a separate E/M only with <b>modifier 25</b> when it\'s a distinct, separately identifiable service. Each 97811 line needs a valid <b>units</b> value — that\'s exactly what tripped the Office Ally rejection in your inbox.</p>'],
+   src:['AMA CPT — Acupuncture codes 97810–97814','CMS Medicare Claims Processing Manual'],
+   note:'Coding rules vary by payer contract — confirm against the specific plan.'},
+
+  {q:'Is acupuncture covered under UnitedHealthcare / Optum?',
+   keys:['unitedhealthcare','united','optum','uhc'],
+   a:['<p>UnitedHealthcare acupuncture benefits are commonly managed through <b>Optum Health / ASH</b> and vary by plan. Coverage usually hinges on <b>medical necessity for chronic pain</b>, with a defined visit limit and authorization.</p>',
+      '<p>For Daniel Cho today: his 6-visit authorization is <b>exhausted (6/6)</b>. Submit a continued-care request with updated outcome measures before billing any further visits.</p>'],
+   src:['Optum Clinical Policy — Acupuncture','UHC Medical Policy — Acupuncture Services'],
+   note:'Always confirm live eligibility (270/271) before the visit — plan terms change.'},
+];
+
+/* ============ RENDER ============ */
+const $=s=>document.querySelector(s);
+const chipHTML=f=>`<span class="chip ${f.c}">${f.t}</span>`;
+
+/* --- schedule --- */
+function renderSched(){
+  $('#schedList').innerHTML=patients.map(p=>`
+    <button class="appt" data-id="${p.id}">
+      <div class="appt-time">${p.time}</div>
+      <div><div class="appt-name">${p.name}</div><div class="appt-svc">${p.svc}</div></div>
+      <div class="appt-flags">${p.flags.map(chipHTML).join('')}</div>
+    </button>`).join('');
+  document.querySelectorAll('.appt').forEach(b=>b.onclick=()=>selectPatient(b.dataset.id,b));
+}
+function selectPatient(id,el){
+  document.querySelectorAll('.appt').forEach(a=>a.classList.remove('sel'));
+  if(el)el.classList.add('sel');
+  const p=patients.find(x=>x.id===id);
+  const pct=p.pkg.total?Math.round(p.pkg.done/p.pkg.total*100):0;
+  const authPct=p.auth.total?Math.round(p.auth.done/p.auth.total*100):0;
+  $('#detailPanel').innerHTML=`
+    <div class="pt-head">
+      <div class="pt-top">
+        <div><div class="pt-name">${p.name}</div><div class="pt-meta">${p.meta}</div></div>
+        <span class="chip ${p.network==='In-network'?'jade':'grey'}">${p.network||'—'}</span>
+      </div>
+      <div class="pt-alerts">
+        ${p.alerts.length?p.alerts.map(a=>`<div class="alert-row ${a.c}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+          <span>${a.t}</span></div>`).join(''):`<div class="alert-row" style="background:var(--jade-tint);color:var(--jade)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg><span>No alerts — cleared for today's visit.</span></div>`}
+      </div>
+    </div>
+    <div class="pt-sections">
+      <div class="sec">
+        <div class="sec-label">Insurance</div>
+        <div class="kv"><span class="k">Payer</span><span class="v">${p.payer}</span></div>
+        <div class="kv"><span class="k">Member ID</span><span class="v mono">${p.member}</span></div>
+        <div class="kv"><span class="k">Plan</span><span class="v">${p.plan}</span></div>
+      </div>
+      <div class="sec">
+        <div class="sec-label">Authorization</div>
+        <div class="kv"><span class="k">Visits used</span><span class="v mono">${p.auth.total?`${p.auth.done} / ${p.auth.total}`:'No auth required'}</span></div>
+        <div class="kv"><span class="k">Status / expiry</span><span class="v">${p.auth.exp}</span></div>
+        ${p.auth.total?`<div class="bar"><div class="bar-fill ${p.auth.status}" style="width:${authPct}%"></div></div>`:''}
+      </div>
+      <div class="sec">
+        <div class="sec-label">Payment</div>
+        <div class="kv"><span class="k">Balance due</span><span class="v mono" style="${p.pay.balance!=='$0.00'?'color:var(--amber)':''}">${p.pay.balance}</span></div>
+        <div class="kv"><span class="k">Copay</span><span class="v mono">${p.pay.copay}</span></div>
+        <div class="kv"><span class="k">Last payment</span><span class="v mono">${p.pay.last}</span></div>
+      </div>
+      <div class="sec">
+        <div class="sec-label">Visits — ${p.pkg.name}</div>
+        <div class="bar"><div class="bar-fill ${p.pkg.c}" style="width:${pct}%"></div></div>
+        <div class="visit-nums"><span><b>${p.pkg.done}</b> completed</span><span><b>${Math.max(p.pkg.total-p.pkg.done,0)}</b> remaining</span></div>
+      </div>
+      <div class="sec">
+        <div class="sec-label">Documentation</div>
+        ${p.docs.map(d=>`<div class="kv"><span class="k">${d.t}</span><span class="v">${d.ok
+          ?'<span class="chip jade">Complete</span>':'<span class="chip amber">Missing</span>'}</span></div>`).join('')}
+      </div>
+      <div class="sec">
+        <div class="sec-label">Services planned today</div>
+        <div class="cpt-list">${p.cpt.map(c=>`<div class="cpt"><span class="cpt-code">${c.code}</span><span>${c.d}</span></div>`).join('')}</div>
+      </div>
+      <div class="sec">
+        <div class="sec-label">Notes</div>
+        <div class="note-box">${p.note}</div>
+      </div>
+    </div>`;
+}
+
+/* --- inbox --- */
+let mailFilter='all', selMail=null;
+const prioLabel={high:'High priority',med:'Medium',low:'Low'};
+function catChip(c){const m={Insurance:'blue',Billing:'amber',Informational:'grey'};return `<span class="chip ${m[c]}">${c}</span>`;}
+function statusChip(s){return s==='done'?'<span class="chip jade">Replied</span>':s==='follow'?'<span class="chip amber">Follow-up</span>':'<span class="chip red">Needs reply</span>';}
+function renderMail(){
+  let list=emails.filter(m=>{
+    if(mailFilter==='all')return true;
+    if(mailFilter==='needs')return m.status==='needs';
+    return m.cat===mailFilter;
+  });
+  $('#mailList').innerHTML=list.length?list.map(m=>`
+    <button class="mail ${m.unread?'unread':''} ${selMail===m.id?'sel':''}" data-id="${m.id}">
+      <div class="prio-bar ${m.prio}"></div>
+      <div class="mail-body">
+        <div class="mail-top"><span class="mail-from">${m.from}</span><span class="mail-time">${m.time}</span></div>
+        <div class="mail-subj">${m.subj}</div>
+        <div class="mail-snip">${m.snip}</div>
+        <div class="mail-tags">${m.prio==='high'?'<span class="chip amber">High</span>':''}${catChip(m.cat)}${statusChip(m.status)}</div>
+        ${m.reminder?`<div class="mail-reminder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M12 2h0"/></svg>${m.reminder}</div>`:''}
+      </div>
+    </button>`).join('') : '<div class="detail-empty" style="padding:40px 20px">No emails match this filter.</div>';
+  document.querySelectorAll('.mail').forEach(b=>b.onclick=()=>openMail(b.dataset.id));
+  const n=emails.filter(m=>m.status==='needs').length;
+  $('#inboxBadge').textContent=n; $('#inboxBadge').style.display=n?'':'none';
+}
+function openMail(id){
+  selMail=id; const m=emails.find(x=>x.id===id); m.unread=false; renderMail();
+  $('#readerPanel').innerHTML=`
+    <div class="rd-head">
+      <div class="rd-subj">${m.subj}</div>
+      <div class="rd-from">From <b>${m.from}</b> · ${m.time}</div>
+      <div class="rd-tags">${m.prio==='high'?'<span class="chip amber">High priority</span>':`<span class="chip grey">${prioLabel[m.prio]}</span>`}${catChip(m.cat)}${statusChip(m.status)}</div>
+    </div>
+    <div class="rd-ai">
+      <div class="rd-ai-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l1.9 4.5L18.5 9l-4.6 1.5L12 15l-1.9-4.5L5.5 9l4.6-1.5z"/></svg>Triage summary</div>
+      <p>${m.ai}</p>
+    </div>
+    <div class="rd-body">${m.body}</div>
+    <div class="rd-actions">
+      <div class="action-row">
+        <button class="act ${m.status==='done'?'on':''}" id="actReplied"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Mark replied</button>
+        <button class="act ${m.status==='follow'?'on-amber':''}" id="actFollow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v5h5M3 8a9 9 0 1 0 3-6"/></svg>Flag follow-up</button>
+        <button class="act" id="actRemind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/></svg>Set reminder</button>
+      </div>
+      <div class="rd-note">
+        <label>Note / plan to respond</label>
+        <textarea id="mailNote" placeholder="e.g. Reply Monday after pulling the updated outcome form…">${m.note2||''}</textarea>
+      </div>
+    </div>`;
+  $('#actReplied').onclick=()=>{m.status=m.status==='done'?'needs':'done';openMail(id);};
+  $('#actFollow').onclick=()=>{m.status=m.status==='follow'?'needs':'follow';openMail(id);};
+  $('#actRemind').onclick=()=>{m.reminder=m.reminder?'':'Reminder set · tomorrow 9:00a';renderMail();openMail(id);};
+  $('#mailNote').oninput=e=>{m.note2=e.target.value;};
+}
+
+/* --- insurance assistant --- */
+function renderSuggest(){
+  $('#suggestList').innerHTML=knowledge.map((k,i)=>`<button class="sug" data-i="${i}">${k.q}</button>`).join('');
+  document.querySelectorAll('.sug').forEach(b=>b.onclick=()=>askKnown(knowledge[b.dataset.i]));
+}
+function addMsg(role,html){
+  const wrap=document.createElement('div');
+  wrap.className='msg '+role;
+  wrap.innerHTML=`<div class="msg-ava">${role==='ai'?'M':'You'}</div><div class="msg-bubble">${html}</div>`;
+  $('#chatScroll').appendChild(wrap);
+  $('#chatScroll').scrollTop=$('#chatScroll').scrollHeight;
+  return wrap;
+}
+function answerBlock(k){
+  return k.a.join('')+
+    `<div class="sources"><div class="sources-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Sources</div>${
+      k.src.map(s=>`<div class="src"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>${s}</div>`).join('')}
+    </div><div class="disclaimer">${k.note}</div>`;
+}
+let busy=false;
+function respond(k){
+  const t=addMsg('ai','<div class="typing"><span></span><span></span><span></span></div>');
+  busy=true;
+  setTimeout(()=>{t.querySelector('.msg-bubble').innerHTML=answerBlock(k);$('#chatScroll').scrollTop=$('#chatScroll').scrollHeight;busy=false;},650);
+}
+function askKnown(k){ if(busy)return; addMsg('user',k.q); respond(k); }
+function askText(q){
+  if(busy||!q.trim())return;
+  addMsg('user',q);
+  const low=q.toLowerCase();
+  const hit=knowledge.find(k=>k.keys.some(key=>low.includes(key)));
+  if(hit){respond(hit);}
+  else{
+    busy=true;
+    const t=addMsg('ai','<div class="typing"><span></span><span></span><span></span></div>');
+    setTimeout(()=>{t.querySelector('.msg-bubble').innerHTML=
+      `<p>In a live system I'd search the plan documents and payer policies to answer that. This prototype has a few pre-loaded topics — try one of the suggested questions on the left.</p><div class="disclaimer">Prototype: answers are grounded in a small demo knowledge base, not the full corpus.</div>`;
+      $('#chatScroll').scrollTop=$('#chatScroll').scrollHeight;busy=false;},650);
+  }
+}
+
+/* --- nav --- */
+document.querySelectorAll('.nav-item').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  $('#view-'+b.dataset.view).classList.add('active');
+});
+$('#mailFilters').querySelectorAll('.fbtn').forEach(b=>b.onclick=()=>{
+  $('#mailFilters').querySelectorAll('.fbtn').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active'); mailFilter=b.dataset.filter; renderMail();
+});
+$('#chatSend').onclick=()=>{askText($('#chatInput').value);$('#chatInput').value='';};
+$('#chatInput').onkeydown=e=>{if(e.key==='Enter'){askText($('#chatInput').value);$('#chatInput').value='';}};
+
+/* --- init --- */
+renderSched();
+renderMail();
+renderSuggest();
+addMsg('ai','<p>I\'m your insurance assistant. Ask me about coverage, authorizations, or how to code a visit — I\'ll answer from the plan documents and show my sources.</p><p>Pick a question on the left to start.</p>');
+</script>
+</body>
+</html>
