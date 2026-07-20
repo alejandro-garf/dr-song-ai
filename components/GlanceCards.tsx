@@ -45,13 +45,16 @@ export default function GlanceCards() {
       {stats.map((stat, i) => (
         <div
           key={i}
-          className="bg-ios-card border ios-hairline border-ios-separator rounded-ios-sm px-4 py-3.5 flex flex-col gap-1 shadow-ios"
+          className="bg-ios-card border ios-hairline border-ios-separator rounded-ios-sm px-4 py-4 flex flex-col gap-1.5"
+          style={{
+            boxShadow: '0 2px 8px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04), inset 0 0 0 0.5px rgba(255,255,255,0.5)'
+          }}
         >
-          <div className="font-mono text-[24px] font-semibold tracking-tight text-ios-label">
+          <div className="font-mono text-[26px] font-semibold tracking-tight text-ios-label">
             {stat.num}
           </div>
-          <div className="text-[13px] text-ios-secondary flex items-center gap-2">
-            <span className={`w-2 h-2 rounded-full flex-none ${stat.dotColor}`} />
+          <div className="text-[13px] text-ios-secondary flex items-center gap-2 font-medium">
+            <span className={`w-2 h-2 rounded-full flex-none ${stat.dotColor} shadow-sm`} />
             {stat.label}
           </div>
         </div>

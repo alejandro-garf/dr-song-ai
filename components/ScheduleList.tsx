@@ -30,8 +30,13 @@ export default function ScheduleList({
   selectedPatientId,
 }: ScheduleListProps) {
   return (
-    <div className="bg-ios-card border ios-hairline border-ios-separator rounded-ios shadow-ios overflow-hidden">
-      <div className="px-5 py-4 border-b ios-hairline border-ios-separator flex items-center justify-between">
+    <div
+      className="bg-ios-card border ios-hairline border-ios-separator rounded-ios overflow-hidden"
+      style={{
+        boxShadow: '0 2px 10px rgba(0,0,0,0.08), 0 1px 3px rgba(0,0,0,0.06), inset 0 0 0 0.5px rgba(255,255,255,0.5)'
+      }}
+    >
+      <div className="px-5 py-4 border-b ios-hairline border-ios-separator flex items-center justify-between bg-gradient-to-b from-white to-[#FAFAFA]">
         <div className="font-semibold text-[17px] text-ios-label flex items-center gap-2">
           Today&apos;s schedule{" "}
           <span className="text-ios-tertiary font-normal">· {patients.length}</span>

@@ -69,9 +69,14 @@ export default function PolicyAnalyzer() {
   if (result) {
     const verdict = verdictStyles[result.verdict];
     return (
-      <div className="bg-ios-card border ios-hairline border-ios-separator rounded-ios shadow-ios overflow-hidden">
+      <div
+        className="bg-ios-card border ios-hairline border-ios-separator rounded-ios overflow-hidden"
+        style={{
+          boxShadow: '0 4px 16px rgba(0,0,0,0.1), 0 2px 4px rgba(0,0,0,0.06), inset 0 0 0 0.5px rgba(255,255,255,0.5)'
+        }}
+      >
         {/* Header */}
-        <div className="px-6 py-5 border-b ios-hairline border-ios-separator">
+        <div className="px-6 py-5 border-b ios-hairline border-ios-separator bg-gradient-to-b from-white to-[#FAFAFA]">
           <h2 className="font-display font-bold text-[24px] tracking-tight text-ios-label mb-3">
             {result.planName}
           </h2>
@@ -203,7 +208,12 @@ export default function PolicyAnalyzer() {
   }
 
   return (
-    <div className="bg-ios-card border ios-hairline border-ios-separator rounded-ios shadow-ios overflow-hidden">
+    <div
+      className="bg-ios-card border ios-hairline border-ios-separator rounded-ios overflow-hidden"
+      style={{
+        boxShadow: '0 4px 16px rgba(0,0,0,0.1), 0 2px 4px rgba(0,0,0,0.06), inset 0 0 0 0.5px rgba(255,255,255,0.5)'
+      }}
+    >
       <div className="px-6 py-8">
         <h3 className="font-display font-bold text-[22px] tracking-tight text-ios-label mb-2">
           Analyze a Policy

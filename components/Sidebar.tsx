@@ -42,10 +42,15 @@ export default function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="bg-ios-card border-r ios-hairline border-ios-separator flex flex-col p-6">
+    <aside
+      className="bg-ios-card border-r ios-hairline border-ios-separator flex flex-col p-6"
+      style={{
+        boxShadow: 'inset -1px 0 0 rgba(0,0,0,0.04), 4px 0 16px rgba(0,0,0,0.04)'
+      }}
+    >
       {/* Brand */}
       <div className="flex items-center gap-3 px-2 pb-6 border-b ios-hairline border-ios-separator">
-        <div className="w-10 h-10 rounded-ios-xs flex-none bg-gradient-to-br from-jade to-jade-deep grid place-items-center shadow-ios">
+        <div className="w-10 h-10 rounded-ios-xs flex-none bg-gradient-to-br from-jade to-jade-deep grid place-items-center shadow-[0_2px_8px_rgba(0,0,0,0.12)]">
           <svg viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" className="w-5 h-5">
             <path d="M12 3v18"/>
             <path d="M12 3l3.5 3.5M12 3L8.5 6.5"/>
@@ -56,9 +61,6 @@ export default function Sidebar() {
         <div>
           <div className="font-display font-bold text-[20px] text-ios-label tracking-tight leading-none">
             Dr.SongAI
-          </div>
-          <div className="text-[13px] text-ios-tertiary mt-1">
-            Riverbend Acupuncture
           </div>
         </div>
       </div>
@@ -75,10 +77,13 @@ export default function Sidebar() {
                 group flex items-center gap-3 px-4 py-3 rounded-ios-sm
                 text-[17px] font-medium transition-all active:scale-press
                 ${isActive
-                  ? "bg-jade/10 text-jade"
+                  ? "bg-jade/10 text-jade shadow-sm"
                   : "text-ios-label hover:bg-ios-fill"
                 }
               `}
+              style={isActive ? {
+                boxShadow: 'inset 0 1px 2px rgba(31, 92, 77, 0.08), 0 1px 2px rgba(31, 92, 77, 0.06)'
+              } : undefined}
             >
               {item.icon}
               <span>{item.label}</span>

@@ -8,7 +8,12 @@ export default function Topbar() {
   const formattedDate = today.toLocaleDateString("en-US", dateOptions);
 
   return (
-    <div className="sticky top-0 z-20 ios-frosted border-b ios-hairline border-ios-separator px-6 py-4 flex items-center gap-5">
+    <div
+      className="sticky top-0 z-20 ios-frosted border-b ios-hairline border-ios-separator px-6 py-4 flex items-center gap-5"
+      style={{
+        boxShadow: '0 1px 0 rgba(255,255,255,0.5), 0 1px 3px rgba(0,0,0,0.04)'
+      }}
+    >
       {/* Date */}
       <div className="font-display font-semibold text-[17px] tracking-tight text-ios-label">
         Today <span className="text-ios-tertiary font-normal ml-2 font-sans">{formattedDate}</span>

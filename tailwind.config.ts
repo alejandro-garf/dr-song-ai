@@ -10,7 +10,7 @@ const config: Config = {
     extend: {
       colors: {
         // iOS system colors
-        "ios-bg": "#F2F2F7",
+        "ios-bg": "#EFEFF4",
         "ios-card": "#FFFFFF",
         "ios-label": "#000000",
         "ios-secondary": "#3C3C43",
@@ -87,9 +87,10 @@ const config: Config = {
         sm: "12px",
       },
       boxShadow: {
-        "ios": "0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.08)",
-        "ios-lg": "0 4px 12px rgba(0,0,0,0.15), 0 2px 4px rgba(0,0,0,0.10)",
-        DEFAULT: "0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.08)",
+        "ios": "0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06), 0 0 0 0.5px rgba(0,0,0,0.04)",
+        "ios-lg": "0 8px 24px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.06)",
+        "ios-deep": "0 4px 16px rgba(0,0,0,0.12), 0 2px 4px rgba(0,0,0,0.08)",
+        DEFAULT: "0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06), 0 0 0 0.5px rgba(0,0,0,0.04)",
       },
       animation: {
         "spring": "spring 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)",

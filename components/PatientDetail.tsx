@@ -84,9 +84,14 @@ export default function PatientDetail({ patient }: PatientDetailProps) {
     : 0;
 
   return (
-    <div className="bg-ios-card border ios-hairline border-ios-separator rounded-ios shadow-ios sticky top-[90px] overflow-hidden">
+    <div
+      className="bg-ios-card border ios-hairline border-ios-separator rounded-ios sticky top-[90px] overflow-hidden"
+      style={{
+        boxShadow: '0 4px 16px rgba(0,0,0,0.1), 0 2px 4px rgba(0,0,0,0.06), inset 0 0 0 0.5px rgba(255,255,255,0.5)'
+      }}
+    >
       {/* Header */}
-      <div className="px-5 py-5 border-b ios-hairline border-ios-separator">
+      <div className="px-5 py-5 border-b ios-hairline border-ios-separator bg-gradient-to-b from-white to-[#FAFAFA]">
         <div className="flex justify-between items-start gap-3 mb-3">
           <div>
             <h2 className="font-display font-bold text-[22px] tracking-tight text-ios-label">

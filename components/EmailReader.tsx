@@ -76,9 +76,14 @@ export default function EmailReader({ email, onUpdateEmail }: EmailReaderProps) 
   };
 
   return (
-    <div className="bg-ios-card border ios-hairline border-ios-separator rounded-ios shadow-ios sticky top-[90px] overflow-hidden">
+    <div
+      className="bg-ios-card border ios-hairline border-ios-separator rounded-ios sticky top-[90px] overflow-hidden"
+      style={{
+        boxShadow: '0 4px 16px rgba(0,0,0,0.1), 0 2px 4px rgba(0,0,0,0.06), inset 0 0 0 0.5px rgba(255,255,255,0.5)'
+      }}
+    >
       {/* Header */}
-      <div className="px-5 py-5 border-b ios-hairline border-ios-separator">
+      <div className="px-5 py-5 border-b ios-hairline border-ios-separator bg-gradient-to-b from-white to-[#FAFAFA]">
         <h2 className="font-display font-bold text-[20px] tracking-tight leading-tight text-ios-label">
           {email.subj}
         </h2>
