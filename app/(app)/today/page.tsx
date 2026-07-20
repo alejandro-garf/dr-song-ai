@@ -12,10 +12,10 @@ export default function TodayPage() {
   return (
     <div>
       <div className="mb-5">
-        <h1 className="font-display font-bold text-[25px] tracking-tight">
+        <h1 className="font-display font-bold text-[28px] tracking-tight text-ios-label">
           Today at a glance
         </h1>
-        <p className="text-faint text-[13.5px] mt-1">
+        <p className="text-ios-tertiary text-[15px] mt-1">
           {patients.length} appointments · select a patient to see everything in
           one place
         </p>
@@ -23,7 +23,7 @@ export default function TodayPage() {
 
       <GlanceCards />
 
-      <div className="grid grid-cols-[minmax(0,1fr)_400px] gap-5 items-start">
+      <div className="grid grid-cols-[minmax(0,1fr)_420px] gap-5 items-start">
         <ScheduleList
           onSelectPatient={setSelectedPatient}
           selectedPatientId={selectedPatient?.id || null}

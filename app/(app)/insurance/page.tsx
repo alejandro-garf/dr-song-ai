@@ -15,10 +15,10 @@ export default function InsurancePage() {
     <div>
       <div className="mb-5 flex items-start justify-between">
         <div>
-          <h1 className="font-display font-bold text-[25px] tracking-tight">
+          <h1 className="font-display font-bold text-[28px] tracking-tight text-ios-label">
             Insurance assistant
           </h1>
-          <p className="text-faint text-[13.5px] mt-1">
+          <p className="text-ios-tertiary text-[15px] mt-1">
             Analyze policy documents or ask coverage questions — both cite
             sources.
           </p>

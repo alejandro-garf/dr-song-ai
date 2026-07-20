@@ -10,17 +10,17 @@ export default function SegmentedControl({
   onChange,
 }: SegmentedControlProps) {
   return (
-    <div className="inline-flex bg-[#E5E5EA] rounded-[9px] p-[2px]">
+    <div className="inline-flex bg-[#E5E5EA] rounded-ios-xs p-[2px]">
       {options.map((option) => (
         <button
           key={option.value}
           onClick={() => onChange(option.value)}
           className={`
-            px-4 py-[6px] rounded-[7px] text-[13px] font-medium transition-all
+            px-4 py-1.5 rounded-[7px] text-[14px] font-medium transition-all active:scale-press
             ${
               value === option.value
-                ? "bg-white text-ink shadow-sm"
-                : "text-muted hover:text-ink"
+                ? "bg-white text-ios-label shadow-ios"
+                : "text-ios-secondary hover:text-ios-label"
             }
           `}
         >

@@ -12,10 +12,10 @@ function PriorityBar({ prio }: { prio: Email["prio"] }) {
   const colors = {
     high: "bg-amber",
     med: "bg-blue",
-    low: "bg-line",
+    low: "bg-ios-separator",
   };
 
-  return <div className={`w-[3px] rounded-[3px] flex-none self-stretch ${colors[prio]}`} />;
+  return <div className={`w-1 rounded-full flex-none self-stretch ${colors[prio]}`} />;
 }
 
 function CategoryChip({ cat }: { cat: EmailCategory }) {
@@ -58,44 +58,44 @@ export default function EmailList({ onSelectEmail, selectedEmailId, filter }: Em
   });
 
   return (
-    <div className="bg-surface border border-line rounded shadow">
+    <div className="bg-ios-card border ios-hairline border-ios-separator rounded-ios shadow-ios overflow-hidden">
       <div className="flex flex-col">
         {sorted.map((email) => (
           <button
             key={email.id}
             onClick={() => onSelectEmail(email)}
             className={`
-              flex gap-3 px-4 py-[13px] border-b border-line-soft last:border-b-0
-              transition-all text-left relative items-start
-              hover:bg-jade-tint
-              ${selectedEmailId === email.id ? "bg-jade-soft" : ""}
+              flex gap-3 px-5 py-3.5 border-b ios-hairline border-ios-separator last:border-b-0
+              transition-all text-left relative items-start active:scale-press
+              hover:bg-ios-fill
+              ${selectedEmailId === email.id ? "bg-jade/5" : ""}
             `}
           >
             {selectedEmailId === email.id && (
-              <div className="absolute left-0 top-0 bottom-0 w-[3px] bg-jade" />
+              <div className="absolute left-0 top-0 bottom-0 w-1 bg-jade" />
             )}
 
             <PriorityBar prio={email.prio} />
 
             <div className="flex-1 min-w-0">
-              <div className="flex justify-between gap-[10px] items-baseline mb-[2px]">
-                <div className={`font-semibold text-[13.5px] ${email.unread ? "font-bold" : ""}`}>
+              <div className="flex justify-between gap-3 items-baseline mb-1">
+                <div className={`font-semibold text-[15px] text-ios-label ${email.unread ? "font-bold" : ""}`}>
                   {email.from}
                 </div>
-                <div className="text-[11.5px] text-faint whitespace-nowrap font-mono">
+                <div className="text-[13px] text-ios-tertiary whitespace-nowrap font-mono">
                   {email.time}
                 </div>
               </div>
 
-              <div className={`text-[13px] mb-[3px] ${email.unread ? "font-semibold" : ""}`}>
+              <div className={`text-[14px] text-ios-label mb-1 ${email.unread ? "font-semibold" : ""}`}>
                 {email.subj}
               </div>
 
-              <div className="text-[12px] text-muted whitespace-nowrap overflow-hidden text-ellipsis">
+              <div className="text-[13px] text-ios-secondary whitespace-nowrap overflow-hidden text-ellipsis">
                 {email.snip}
               </div>
 
-              <div className="flex gap-[5px] mt-[7px] flex-wrap">
+              <div className="flex gap-1.5 mt-2 flex-wrap">
                 {email.prio === "high" && (
                   <span className="text-[11px] font-semibold px-2 py-[2px] rounded-[20px] bg-amber-soft text-amber">
                     High

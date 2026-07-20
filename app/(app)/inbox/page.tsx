@@ -32,28 +32,28 @@ export default function InboxPage() {
   return (
     <div>
       <div className="mb-5">
-        <h1 className="font-display font-bold text-[25px] tracking-tight">
+        <h1 className="font-display font-bold text-[28px] tracking-tight text-ios-label">
           Inbox
         </h1>
-        <p className="text-faint text-[13.5px] mt-1">
+        <p className="text-ios-tertiary text-[15px] mt-1">
           Auto-triaged. Insurance &amp; billing surface first — mark reply status
           and set reminders.
         </p>
       </div>
 
       {/* Filters */}
-      <div className="flex gap-[7px] flex-wrap mb-4">
+      <div className="flex gap-2 flex-wrap mb-5">
         {filters.map((f) => (
           <button
             key={f.key}
             onClick={() => setFilter(f.key)}
             className={`
-              px-[13px] py-[6px] border rounded-[20px] text-[12.5px] font-medium
-              transition-all
+              px-4 py-2 border ios-hairline rounded-full text-[14px] font-medium
+              transition-all active:scale-press
               ${
                 filter === f.key
                   ? "bg-jade border-jade text-white"
-                  : "bg-surface border-line text-muted hover:border-jade"
+                  : "bg-ios-card border-ios-separator text-ios-secondary hover:border-jade"
               }
             `}
           >
@@ -66,7 +66,7 @@ export default function InboxPage() {
       </div>
 
       {/* Two-column layout */}
-      <div className="grid grid-cols-[minmax(0,1fr)_420px] gap-5 items-start">
+      <div className="grid grid-cols-[minmax(0,1fr)_440px] gap-5 items-start">
         <EmailList
           onSelectEmail={setSelectedEmail}
           selectedEmailId={selectedEmail?.id || null}

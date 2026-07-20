@@ -30,11 +30,11 @@ export default function ScheduleList({
   selectedPatientId,
 }: ScheduleListProps) {
   return (
-    <div className="bg-surface border border-line rounded shadow">
-      <div className="px-[18px] py-[15px] border-b border-line-soft flex items-center justify-between">
-        <div className="font-semibold text-[14.5px] flex items-center gap-2">
+    <div className="bg-ios-card border ios-hairline border-ios-separator rounded-ios shadow-ios overflow-hidden">
+      <div className="px-5 py-4 border-b ios-hairline border-ios-separator flex items-center justify-between">
+        <div className="font-semibold text-[17px] text-ios-label flex items-center gap-2">
           Today&apos;s schedule{" "}
-          <span className="text-faint font-normal">· {patients.length}</span>
+          <span className="text-ios-tertiary font-normal">· {patients.length}</span>
         </div>
       </div>
       <div className="flex flex-col">
@@ -43,26 +43,26 @@ export default function ScheduleList({
             key={patient.id}
             onClick={() => onSelectPatient(patient)}
             className={`
-              grid grid-cols-[60px_1fr_auto] gap-[14px] items-center
-              px-[18px] py-[13px] border-b border-line-soft last:border-b-0
-              transition-all text-left relative
-              hover:bg-jade-tint
-              ${selectedPatientId === patient.id ? "bg-jade-soft" : ""}
+              grid grid-cols-[64px_1fr_auto] gap-4 items-center
+              px-5 py-3.5 border-b ios-hairline border-ios-separator last:border-b-0
+              transition-all text-left relative active:scale-press
+              hover:bg-ios-fill
+              ${selectedPatientId === patient.id ? "bg-jade/5" : ""}
             `}
           >
             {selectedPatientId === patient.id && (
-              <div className="absolute left-0 top-0 bottom-0 w-[3px] bg-jade" />
+              <div className="absolute left-0 top-0 bottom-0 w-1 bg-jade" />
             )}
-            <div className="font-mono text-[13px] text-muted font-medium">
+            <div className="font-mono text-[15px] text-ios-secondary font-medium">
               {patient.time}
             </div>
             <div>
-              <div className="font-semibold text-[14px]">{patient.name}</div>
-              <div className="text-[12.5px] text-muted mt-[1px]">
+              <div className="font-semibold text-[15px] text-ios-label">{patient.name}</div>
+              <div className="text-[14px] text-ios-secondary mt-0.5">
                 {patient.svc}
               </div>
             </div>
-            <div className="flex gap-[5px] justify-end flex-wrap max-w-[150px]">
+            <div className="flex gap-1.5 justify-end flex-wrap max-w-[160px]">
               {patient.flags.map((flag, i) => (
                 <Chip key={i} text={flag.t} color={flag.c} />
               ))}

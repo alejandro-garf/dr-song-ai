@@ -8,10 +8,10 @@ export default function Topbar() {
   const formattedDate = today.toLocaleDateString("en-US", dateOptions);
 
   return (
-    <div className="sticky top-0 z-20 bg-paper/[0.86] backdrop-blur-[8px] border-b border-line px-[30px] py-[15px] flex items-center gap-[18px]">
+    <div className="sticky top-0 z-20 ios-frosted border-b ios-hairline border-ios-separator px-6 py-4 flex items-center gap-5">
       {/* Date */}
-      <div className="font-display font-semibold text-[16px] tracking-tight">
-        Today <span className="text-faint font-normal ml-2 font-sans">{formattedDate}</span>
+      <div className="font-display font-semibold text-[17px] tracking-tight text-ios-label">
+        Today <span className="text-ios-tertiary font-normal ml-2 font-sans">{formattedDate}</span>
       </div>
 
       {/* Search */}
@@ -22,7 +22,7 @@ export default function Topbar() {
           stroke="currentColor"
           strokeWidth="2"
           strokeLinecap="round"
-          className="absolute left-[11px] top-[9px] w-4 h-4 text-faint"
+          className="absolute left-3 top-[10px] w-4 h-4 text-ios-tertiary"
         >
           <circle cx="11" cy="11" r="7"/>
           <path d="M21 21l-4-4"/>
@@ -30,20 +30,20 @@ export default function Topbar() {
         <input
           type="text"
           placeholder="Search patients, claims…"
-          className="w-[230px] px-3 py-2 pl-[34px] border border-line rounded-[9px] bg-surface text-[13px] text-ink outline-none transition-all focus:border-jade focus:shadow-[0_0_0_3px] focus:shadow-jade-soft"
+          className="w-[240px] px-3 py-2 pl-9 border ios-hairline border-ios-separator rounded-ios-xs bg-ios-card text-[15px] text-ios-label placeholder:text-ios-tertiary outline-none transition-all focus:border-jade focus:ring-2 focus:ring-jade/20"
         />
       </div>
 
       {/* Provider */}
-      <div className="flex items-center gap-[9px]">
-        <div className="w-[33px] h-[33px] rounded-full bg-jade text-white grid place-items-center font-semibold text-[13px]">
+      <div className="flex items-center gap-3">
+        <div className="w-9 h-9 rounded-full bg-jade text-white grid place-items-center font-semibold text-[14px]">
           DL
         </div>
         <div>
-          <div className="text-[13px] font-semibold leading-tight">
+          <div className="text-[15px] font-semibold leading-tight text-ios-label">
             Dr. Diane Lau
           </div>
-          <div className="text-[11.5px] text-faint">
+          <div className="text-[13px] text-ios-tertiary">
             L.Ac. · Owner
           </div>
         </div>

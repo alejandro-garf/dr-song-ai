@@ -37,13 +37,13 @@ function ProgressBar({
     amber: "bg-amber",
     red: "bg-red",
     blue: "bg-blue",
-    grey: "bg-muted",
+    grey: "bg-ios-secondary",
   };
 
   return (
-    <div className="h-[7px] rounded-[20px] bg-line-soft overflow-hidden my-2">
+    <div className="h-2 rounded-full bg-ios-separator overflow-hidden my-2">
       <div
-        className={`h-full rounded-[20px] ${colorClasses[status]}`}
+        className={`h-full rounded-full ${colorClasses[status]}`}
         style={{ width: `${percentage}%` }}
       />
     </div>
@@ -53,22 +53,22 @@ function ProgressBar({
 export default function PatientDetail({ patient }: PatientDetailProps) {
   if (!patient) {
     return (
-      <div className="bg-surface border border-line rounded shadow sticky top-[82px]">
-        <div className="px-[26px] py-[50px] text-center text-faint">
+      <div className="bg-ios-card border ios-hairline border-ios-separator rounded-ios shadow-ios sticky top-[90px]">
+        <div className="px-6 py-12 text-center text-ios-tertiary">
           <svg
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
             strokeWidth="1.6"
-            className="w-10 h-10 mx-auto mb-3 text-line block"
+            className="w-12 h-12 mx-auto mb-3 text-ios-separator block"
           >
             <circle cx="12" cy="8" r="4" />
             <path d="M4 20c0-4 4-6 8-6s8 2 8 6" />
           </svg>
-          <div className="font-semibold text-muted text-[14px] mb-1">
+          <div className="font-semibold text-ios-secondary text-[15px] mb-1">
             Select a patient
           </div>
-          <div className="text-[13px]">
+          <div className="text-[14px]">
             Insurance, payments, visits, documentation and alerts — all here.
           </div>
         </div>
@@ -84,15 +84,15 @@ export default function PatientDetail({ patient }: PatientDetailProps) {
     : 0;
 
   return (
-    <div className="bg-surface border border-line rounded shadow sticky top-[82px]">
+    <div className="bg-ios-card border ios-hairline border-ios-separator rounded-ios shadow-ios sticky top-[90px] overflow-hidden">
       {/* Header */}
-      <div className="px-[18px] py-[18px] border-b border-line-soft">
-        <div className="flex justify-between items-start gap-[10px] mb-3">
+      <div className="px-5 py-5 border-b ios-hairline border-ios-separator">
+        <div className="flex justify-between items-start gap-3 mb-3">
           <div>
-            <h2 className="font-display font-bold text-[20px] tracking-tight">
+            <h2 className="font-display font-bold text-[22px] tracking-tight text-ios-label">
               {patient.name}
             </h2>
-            <div className="text-[12.5px] text-muted mt-[2px]">
+            <div className="text-[14px] text-ios-secondary mt-1">
               {patient.meta}
             </div>
           </div>
@@ -103,13 +103,13 @@ export default function PatientDetail({ patient }: PatientDetailProps) {
         </div>
 
         {/* Alerts */}
-        <div className="flex flex-col gap-[7px]">
+        <div className="flex flex-col gap-2">
           {patient.alerts.length > 0 ? (
             patient.alerts.map((alert, i) => (
               <div
                 key={i}
                 className={`
-                  flex items-start gap-[9px] px-[11px] py-[9px] rounded-[9px] text-[12.5px] leading-snug
+                  flex items-start gap-2.5 px-3 py-2.5 rounded-ios-xs text-[14px] leading-snug
                   ${alert.c === "amber" ? "bg-amber-soft text-[#734710]" : "bg-red-soft text-[#7A2B22]"}
                 `}
               >
@@ -119,7 +119,7 @@ export default function PatientDetail({ patient }: PatientDetailProps) {
                   stroke="currentColor"
                   strokeWidth="2"
                   strokeLinecap="round"
-                  className="w-[15px] h-[15px] flex-none mt-[1px]"
+                  className="w-4 h-4 flex-none mt-0.5"
                 >
                   <path d="M12 9v4M12 17h.01" />
                   <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
@@ -128,14 +128,14 @@ export default function PatientDetail({ patient }: PatientDetailProps) {
               </div>
             ))
           ) : (
-            <div className="flex items-start gap-[9px] px-[11px] py-[9px] rounded-[9px] text-[12.5px] leading-snug bg-jade-tint text-jade">
+            <div className="flex items-start gap-2.5 px-3 py-2.5 rounded-ios-xs text-[14px] leading-snug bg-jade-tint text-jade">
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="2"
                 strokeLinecap="round"
-                className="w-[15px] h-[15px] flex-none mt-[1px]"
+                className="w-4 h-4 flex-none mt-0.5"
               >
                 <path d="M20 6 9 17l-5-5" />
               </svg>
@@ -146,47 +146,47 @@ export default function PatientDetail({ patient }: PatientDetailProps) {
       </div>
 
       {/* Sections */}
-      <div className="px-[18px] py-[6px] pb-[18px]">
+      <div className="px-5 py-2 pb-5">
         {/* Insurance */}
-        <div className="py-[14px] border-b border-line-soft">
-          <div className="text-[10.5px] tracking-[0.07em] uppercase text-faint font-semibold mb-[9px]">
+        <div className="py-4 border-b ios-hairline border-ios-separator">
+          <div className="text-[11px] tracking-[0.08em] uppercase text-ios-tertiary font-semibold mb-2.5">
             Insurance
           </div>
-          <div className="space-y-[3px]">
-            <div className="flex justify-between gap-3 text-[13px]">
-              <span className="text-muted">Payer</span>
-              <span className="font-medium text-right">{patient.payer}</span>
+          <div className="space-y-1">
+            <div className="flex justify-between gap-3 text-[14px]">
+              <span className="text-ios-secondary">Payer</span>
+              <span className="font-medium text-right text-ios-label">{patient.payer}</span>
             </div>
-            <div className="flex justify-between gap-3 text-[13px]">
-              <span className="text-muted">Member ID</span>
-              <span className="font-medium font-mono text-right">
+            <div className="flex justify-between gap-3 text-[14px]">
+              <span className="text-ios-secondary">Member ID</span>
+              <span className="font-medium font-mono text-right text-ios-label">
                 {patient.member}
               </span>
             </div>
-            <div className="flex justify-between gap-3 text-[13px]">
-              <span className="text-muted">Plan</span>
-              <span className="font-medium text-right">{patient.plan}</span>
+            <div className="flex justify-between gap-3 text-[14px]">
+              <span className="text-ios-secondary">Plan</span>
+              <span className="font-medium text-right text-ios-label">{patient.plan}</span>
             </div>
           </div>
         </div>
 
         {/* Authorization */}
-        <div className="py-[14px] border-b border-line-soft">
-          <div className="text-[10.5px] tracking-[0.07em] uppercase text-faint font-semibold mb-[9px]">
+        <div className="py-4 border-b ios-hairline border-ios-separator">
+          <div className="text-[11px] tracking-[0.08em] uppercase text-ios-tertiary font-semibold mb-2.5">
             Authorization
           </div>
-          <div className="space-y-[3px]">
-            <div className="flex justify-between gap-3 text-[13px]">
-              <span className="text-muted">Visits used</span>
-              <span className="font-medium font-mono text-right">
+          <div className="space-y-1">
+            <div className="flex justify-between gap-3 text-[14px]">
+              <span className="text-ios-secondary">Visits used</span>
+              <span className="font-medium font-mono text-right text-ios-label">
                 {patient.auth.total
                   ? `${patient.auth.done} / ${patient.auth.total}`
                   : "No auth required"}
               </span>
             </div>
-            <div className="flex justify-between gap-3 text-[13px]">
-              <span className="text-muted">Status / expiry</span>
-              <span className="font-medium text-right">{patient.auth.exp}</span>
+            <div className="flex justify-between gap-3 text-[14px]">
+              <span className="text-ios-secondary">Status / expiry</span>
+              <span className="font-medium text-right text-ios-label">{patient.auth.exp}</span>
             </div>
           </div>
           {patient.auth.total > 0 && (
@@ -199,30 +199,30 @@ export default function PatientDetail({ patient }: PatientDetailProps) {
         </div>
 
         {/* Payment */}
-        <div className="py-[14px] border-b border-line-soft">
-          <div className="text-[10.5px] tracking-[0.07em] uppercase text-faint font-semibold mb-[9px]">
+        <div className="py-4 border-b ios-hairline border-ios-separator">
+          <div className="text-[11px] tracking-[0.08em] uppercase text-ios-tertiary font-semibold mb-2.5">
             Payment
           </div>
-          <div className="space-y-[3px]">
-            <div className="flex justify-between gap-3 text-[13px]">
-              <span className="text-muted">Balance due</span>
+          <div className="space-y-1">
+            <div className="flex justify-between gap-3 text-[14px]">
+              <span className="text-ios-secondary">Balance due</span>
               <span
                 className={`font-medium font-mono text-right ${
-                  patient.pay.balance !== "$0.00" ? "text-amber" : ""
+                  patient.pay.balance !== "$0.00" ? "text-amber" : "text-ios-label"
                 }`}
               >
                 {patient.pay.balance}
               </span>
             </div>
-            <div className="flex justify-between gap-3 text-[13px]">
-              <span className="text-muted">Copay</span>
-              <span className="font-medium font-mono text-right">
+            <div className="flex justify-between gap-3 text-[14px]">
+              <span className="text-ios-secondary">Copay</span>
+              <span className="font-medium font-mono text-right text-ios-label">
                 {patient.pay.copay}
               </span>
             </div>
-            <div className="flex justify-between gap-3 text-[13px]">
-              <span className="text-muted">Last payment</span>
-              <span className="font-medium font-mono text-right">
+            <div className="flex justify-between gap-3 text-[14px]">
+              <span className="text-ios-secondary">Last payment</span>
+              <span className="font-medium font-mono text-right text-ios-label">
                 {patient.pay.last}
               </span>
             </div>
@@ -230,8 +230,8 @@ export default function PatientDetail({ patient }: PatientDetailProps) {
         </div>
 
         {/* Visits */}
-        <div className="py-[14px] border-b border-line-soft">
-          <div className="text-[10.5px] tracking-[0.07em] uppercase text-faint font-semibold mb-[9px]">
+        <div className="py-4 border-b ios-hairline border-ios-separator">
+          <div className="text-[11px] tracking-[0.08em] uppercase text-ios-tertiary font-semibold mb-2.5">
             Visits — {patient.pkg.name}
           </div>
           <ProgressBar
@@ -239,12 +239,12 @@ export default function PatientDetail({ patient }: PatientDetailProps) {
             total={patient.pkg.total}
             status={patient.pkg.c}
           />
-          <div className="flex justify-between text-[12px] text-muted mt-[6px]">
+          <div className="flex justify-between text-[13px] text-ios-secondary mt-2">
             <span>
-              <strong className="text-ink">{patient.pkg.done}</strong> completed
+              <strong className="text-ios-label">{patient.pkg.done}</strong> completed
             </span>
             <span>
-              <strong className="text-ink">
+              <strong className="text-ios-label">
                 {Math.max(patient.pkg.total - patient.pkg.done, 0)}
               </strong>{" "}
               remaining
@@ -253,14 +253,14 @@ export default function PatientDetail({ patient }: PatientDetailProps) {
         </div>
 
         {/* Documentation */}
-        <div className="py-[14px] border-b border-line-soft">
-          <div className="text-[10.5px] tracking-[0.07em] uppercase text-faint font-semibold mb-[9px]">
+        <div className="py-4 border-b ios-hairline border-ios-separator">
+          <div className="text-[11px] tracking-[0.08em] uppercase text-ios-tertiary font-semibold mb-2.5">
             Documentation
           </div>
-          <div className="space-y-[3px]">
+          <div className="space-y-1">
             {patient.docs.map((doc, i) => (
-              <div key={i} className="flex justify-between gap-3 text-[13px]">
-                <span className="text-muted">{doc.t}</span>
+              <div key={i} className="flex justify-between gap-3 text-[14px]">
+                <span className="text-ios-secondary">{doc.t}</span>
                 <span className="text-right">
                   <Chip
                     text={doc.ok ? "Complete" : "Missing"}
@@ -273,28 +273,28 @@ export default function PatientDetail({ patient }: PatientDetailProps) {
         </div>
 
         {/* Services planned today */}
-        <div className="py-[14px] border-b border-line-soft">
-          <div className="text-[10.5px] tracking-[0.07em] uppercase text-faint font-semibold mb-[9px]">
+        <div className="py-4 border-b ios-hairline border-ios-separator">
+          <div className="text-[11px] tracking-[0.08em] uppercase text-ios-tertiary font-semibold mb-2.5">
             Services planned today
           </div>
-          <div className="flex flex-col gap-[6px]">
+          <div className="flex flex-col gap-2">
             {patient.cpt.map((code, i) => (
-              <div key={i} className="flex items-center gap-[10px] text-[13px]">
-                <span className="font-mono font-medium bg-jade-tint text-jade px-[7px] py-[2px] rounded-[6px] text-[12px]">
+              <div key={i} className="flex items-center gap-2.5 text-[14px]">
+                <span className="font-mono font-medium bg-jade-tint text-jade px-2 py-1 rounded-ios-xs text-[13px]">
                   {code.code}
                 </span>
-                <span>{code.d}</span>
+                <span className="text-ios-label">{code.d}</span>
               </div>
             ))}
           </div>
         </div>
 
         {/* Notes */}
-        <div className="py-[14px]">
-          <div className="text-[10.5px] tracking-[0.07em] uppercase text-faint font-semibold mb-[9px]">
+        <div className="py-4">
+          <div className="text-[11px] tracking-[0.08em] uppercase text-ios-tertiary font-semibold mb-2.5">
             Notes
           </div>
-          <div className="bg-paper border border-line rounded-[9px] px-3 py-[10px] text-[12.5px] text-muted leading-relaxed">
+          <div className="bg-ios-bg border ios-hairline border-ios-separator rounded-ios-xs px-3 py-2.5 text-[14px] text-ios-secondary leading-relaxed">
             {patient.note}
           </div>
         </div>

@@ -37,19 +37,19 @@ export default function EmailReader({ email, onUpdateEmail }: EmailReaderProps) 
 
   if (!email) {
     return (
-      <div className="bg-surface border border-line rounded shadow sticky top-[82px]">
-        <div className="px-[26px] py-[60px] text-center text-faint">
+      <div className="bg-ios-card border ios-hairline border-ios-separator rounded-ios shadow-ios sticky top-[90px]">
+        <div className="px-6 py-14 text-center text-ios-tertiary">
           <svg
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
             strokeWidth="1.6"
-            className="w-[38px] h-[38px] text-line mx-auto mb-3 block"
+            className="w-10 h-10 text-ios-separator mx-auto mb-3 block"
           >
             <rect x="3" y="5" width="18" height="14" rx="2" />
             <path d="M3 7l9 6 9-6" />
           </svg>
-          <div className="text-[13px]">Select an email to read and triage.</div>
+          <div className="text-[14px]">Select an email to read and triage.</div>
         </div>
       </div>
     );
@@ -76,16 +76,16 @@ export default function EmailReader({ email, onUpdateEmail }: EmailReaderProps) 
   };
 
   return (
-    <div className="bg-surface border border-line rounded shadow sticky top-[82px]">
+    <div className="bg-ios-card border ios-hairline border-ios-separator rounded-ios shadow-ios sticky top-[90px] overflow-hidden">
       {/* Header */}
-      <div className="px-[18px] py-[18px] border-b border-line-soft">
-        <h2 className="font-display font-bold text-[18px] tracking-tight leading-tight">
+      <div className="px-5 py-5 border-b ios-hairline border-ios-separator">
+        <h2 className="font-display font-bold text-[20px] tracking-tight leading-tight text-ios-label">
           {email.subj}
         </h2>
-        <div className="text-[12.5px] text-muted mt-[6px]">
+        <div className="text-[14px] text-ios-secondary mt-2">
           From <strong>{email.from}</strong> · {email.time}
         </div>
-        <div className="flex gap-[6px] mt-3 flex-wrap">
+        <div className="flex gap-1.5 mt-3 flex-wrap">
           {email.prio === "high" && (
             <span className="text-[11px] font-semibold px-2 py-[2px] rounded-[20px] bg-amber-soft text-amber">
               High priority
@@ -97,44 +97,44 @@ export default function EmailReader({ email, onUpdateEmail }: EmailReaderProps) 
       </div>
 
       {/* AI Triage */}
-      <div className="mx-[18px] mt-[14px] bg-jade-tint border border-jade-soft rounded-[10px] px-[14px] py-3">
-        <div className="text-[10.5px] tracking-[0.06em] uppercase text-jade font-semibold flex items-center gap-[6px] mb-[5px]">
+      <div className="mx-5 mt-4 bg-jade-tint border ios-hairline border-jade/20 rounded-ios-xs px-4 py-3">
+        <div className="text-[11px] tracking-[0.06em] uppercase text-jade font-semibold flex items-center gap-2 mb-1.5">
           <svg
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
             strokeWidth="2"
             strokeLinecap="round"
-            className="w-[13px] h-[13px]"
+            className="w-3.5 h-3.5"
           >
             <path d="M12 3l1.9 4.5L18.5 9l-4.6 1.5L12 15l-1.9-4.5L5.5 9l4.6-1.5z" />
           </svg>
           Triage summary
         </div>
-        <p className="text-[12.5px] text-[#3d514a] leading-relaxed">{email.ai}</p>
+        <p className="text-[14px] text-[#3d514a] leading-relaxed">{email.ai}</p>
       </div>
 
       {/* Body */}
-      <div className="px-[18px] py-4 text-[13.5px] text-[#2c3831] leading-relaxed">
+      <div className="px-5 py-4 text-[15px] text-ios-label leading-relaxed">
         {email.body}
       </div>
 
       {/* Actions */}
-      <div className="px-[18px] py-[14px] border-t border-line-soft flex flex-col gap-3">
+      <div className="px-5 py-4 border-t ios-hairline border-ios-separator flex flex-col gap-3">
         <div className="flex gap-2 flex-wrap">
           <button
             onClick={() => toggleStatus("done")}
             className={`
-              px-[13px] py-2 rounded-[9px] text-[12.5px] font-semibold border transition-all
-              flex items-center gap-[6px]
+              px-4 py-2 rounded-ios-xs text-[14px] font-semibold border ios-hairline transition-all
+              flex items-center gap-2 active:scale-press
               ${
                 email.status === "done"
                   ? "bg-jade border-jade text-white"
-                  : "bg-surface border-line text-ink hover:border-jade hover:text-jade"
+                  : "bg-ios-card border-ios-separator text-ios-label hover:border-jade hover:text-jade"
               }
             `}
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="w-[15px] h-[15px]">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="w-4 h-4">
               <path d="M20 6 9 17l-5-5" />
             </svg>
             Mark replied
@@ -143,16 +143,16 @@ export default function EmailReader({ email, onUpdateEmail }: EmailReaderProps) 
           <button
             onClick={() => toggleStatus("follow")}
             className={`
-              px-[13px] py-2 rounded-[9px] text-[12.5px] font-semibold border transition-all
-              flex items-center gap-[6px]
+              px-4 py-2 rounded-ios-xs text-[14px] font-semibold border ios-hairline transition-all
+              flex items-center gap-2 active:scale-press
               ${
                 email.status === "follow"
                   ? "bg-amber border-amber text-white"
-                  : "bg-surface border-line text-ink hover:border-jade hover:text-jade"
+                  : "bg-ios-card border-ios-separator text-ios-label hover:border-jade hover:text-jade"
               }
             `}
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="w-[15px] h-[15px]">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="w-4 h-4">
               <path d="M3 3v5h5M3 8a9 9 0 1 0 3-6" />
             </svg>
             Flag follow-up
@@ -160,9 +160,9 @@ export default function EmailReader({ email, onUpdateEmail }: EmailReaderProps) 
 
           <button
             onClick={toggleReminder}
-            className="px-[13px] py-2 rounded-[9px] text-[12.5px] font-semibold border border-line bg-surface text-ink hover:border-jade hover:text-jade transition-all flex items-center gap-[6px]"
+            className="px-4 py-2 rounded-ios-xs text-[14px] font-semibold border ios-hairline border-ios-separator bg-ios-card text-ios-label hover:border-jade hover:text-jade transition-all flex items-center gap-2 active:scale-press"
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="w-[15px] h-[15px]">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="w-4 h-4">
               <circle cx="12" cy="13" r="8" />
               <path d="M12 9v4l2 2" />
             </svg>
@@ -171,8 +171,8 @@ export default function EmailReader({ email, onUpdateEmail }: EmailReaderProps) 
         </div>
 
         {email.reminder && (
-          <div className="text-[11.5px] text-amber flex items-center gap-[5px] mt-1">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="w-3 h-3">
+          <div className="text-[13px] text-amber flex items-center gap-2 mt-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="w-3.5 h-3.5">
               <circle cx="12" cy="13" r="8" />
               <path d="M12 9v4l2 2M12 2h0" />
             </svg>
@@ -181,14 +181,14 @@ export default function EmailReader({ email, onUpdateEmail }: EmailReaderProps) 
         )}
 
         <div className="mt-2">
-          <label className="text-[11px] tracking-[0.05em] uppercase text-faint font-semibold">
+          <label className="text-[11px] tracking-[0.06em] uppercase text-ios-tertiary font-semibold">
             Note / plan to respond
           </label>
           <textarea
             value={note}
             onChange={(e) => setNote(e.target.value)}
             placeholder="e.g. Reply Monday after pulling the updated outcome form…"
-            className="w-full mt-[6px] border border-line rounded-[9px] px-[11px] py-[9px] font-sans text-[13px] resize-vertical min-h-[58px] outline-none text-ink bg-paper transition-all focus:border-jade focus:shadow-[0_0_0_3px] focus:shadow-jade-soft"
+            className="w-full mt-2 border ios-hairline border-ios-separator rounded-ios-xs px-3 py-2.5 font-sans text-[15px] resize-vertical min-h-[64px] outline-none text-ios-label bg-ios-bg placeholder:text-ios-tertiary transition-all focus:border-jade focus:ring-2 focus:ring-jade/20"
           />
         </div>
       </div>

@@ -59,9 +59,9 @@ export default function PolicyAnalyzer() {
 
   if (analyzing) {
     return (
-      <div className="bg-surface border border-line rounded shadow p-12 text-center">
+      <div className="bg-ios-card border ios-hairline border-ios-separator rounded-ios shadow-ios p-14 text-center">
         <div className="w-12 h-12 border-4 border-jade border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-        <p className="text-muted">Analyzing policy...</p>
+        <p className="text-ios-secondary text-[15px]">Analyzing policy...</p>
       </div>
     );
   }
@@ -69,14 +69,14 @@ export default function PolicyAnalyzer() {
   if (result) {
     const verdict = verdictStyles[result.verdict];
     return (
-      <div className="bg-surface border border-line rounded shadow">
+      <div className="bg-ios-card border ios-hairline border-ios-separator rounded-ios shadow-ios overflow-hidden">
         {/* Header */}
-        <div className="px-6 py-5 border-b border-line-soft">
-          <h2 className="font-display font-bold text-[22px] tracking-tight mb-3">
+        <div className="px-6 py-5 border-b ios-hairline border-ios-separator">
+          <h2 className="font-display font-bold text-[24px] tracking-tight text-ios-label mb-3">
             {result.planName}
           </h2>
           <div
-            className={`inline-flex items-center px-4 py-2 rounded-[12px] ${verdict.bg} ${verdict.text} font-semibold text-[15px]`}
+            className={`inline-flex items-center px-4 py-2 rounded-ios-sm ${verdict.bg} ${verdict.text} font-semibold text-[16px]`}
           >
             {verdict.label}
           </div>
@@ -86,31 +86,31 @@ export default function PolicyAnalyzer() {
         <div className="px-6 py-5 space-y-5">
           {/* What's Covered */}
           <div>
-            <h3 className="text-[11px] tracking-[0.07em] uppercase text-faint font-semibold mb-3">
+            <h3 className="text-[11px] tracking-[0.08em] uppercase text-ios-tertiary font-semibold mb-3">
               What's Covered
             </h3>
-            <div className="space-y-2 text-[13.5px]">
+            <div className="space-y-2 text-[15px]">
               <div className="flex justify-between gap-3">
-                <span className="text-muted">Visit limit</span>
-                <span className="font-medium text-right">
+                <span className="text-ios-secondary">Visit limit</span>
+                <span className="font-medium text-right text-ios-label">
                   {result.whatsCovered.visitLimit}
                 </span>
               </div>
               <div className="flex justify-between gap-3">
-                <span className="text-muted">Copay / Coinsurance</span>
-                <span className="font-medium text-right">
+                <span className="text-ios-secondary">Copay / Coinsurance</span>
+                <span className="font-medium text-right text-ios-label">
                   {result.whatsCovered.copayCoinsurance}
                 </span>
               </div>
               <div className="flex justify-between gap-3">
-                <span className="text-muted">Deductible</span>
-                <span className="font-medium text-right">
+                <span className="text-ios-secondary">Deductible</span>
+                <span className="font-medium text-right text-ios-label">
                   {result.whatsCovered.deductible}
                 </span>
               </div>
               <div className="flex justify-between gap-3">
-                <span className="text-muted">Network</span>
-                <span className="font-medium text-right">
+                <span className="text-ios-secondary">Network</span>
+                <span className="font-medium text-right text-ios-label">
                   {result.whatsCovered.network}
                 </span>
               </div>
@@ -119,10 +119,10 @@ export default function PolicyAnalyzer() {
 
           {/* Authorization Required */}
           <div>
-            <h3 className="text-[11px] tracking-[0.07em] uppercase text-faint font-semibold mb-2">
+            <h3 className="text-[11px] tracking-[0.08em] uppercase text-ios-tertiary font-semibold mb-2">
               Authorization Required?
             </h3>
-            <p className="text-[13.5px] text-ink leading-relaxed">
+            <p className="text-[15px] text-ios-label leading-relaxed">
               {result.authRequired}
             </p>
           </div>
@@ -130,10 +130,10 @@ export default function PolicyAnalyzer() {
           {/* Covered Conditions */}
           {result.coveredConditions.length > 0 && (
             <div>
-              <h3 className="text-[11px] tracking-[0.07em] uppercase text-faint font-semibold mb-2">
+              <h3 className="text-[11px] tracking-[0.08em] uppercase text-ios-tertiary font-semibold mb-2">
                 Covered Conditions
               </h3>
-              <ul className="list-disc list-inside space-y-1 text-[13.5px] text-ink">
+              <ul className="list-disc list-inside space-y-1 text-[15px] text-ios-label">
                 {result.coveredConditions.map((condition, i) => (
                   <li key={i}>{condition}</li>
                 ))}
@@ -144,10 +144,10 @@ export default function PolicyAnalyzer() {
           {/* Exclusions */}
           {result.exclusions.length > 0 && (
             <div>
-              <h3 className="text-[11px] tracking-[0.07em] uppercase text-faint font-semibold mb-2">
+              <h3 className="text-[11px] tracking-[0.08em] uppercase text-ios-tertiary font-semibold mb-2">
                 Exclusions / Caveats
               </h3>
-              <ul className="list-disc list-inside space-y-1 text-[13.5px] text-ink">
+              <ul className="list-disc list-inside space-y-1 text-[15px] text-ios-label">
                 {result.exclusions.map((exclusion, i) => (
                   <li key={i}>{exclusion}</li>
                 ))}
@@ -157,10 +157,10 @@ export default function PolicyAnalyzer() {
 
           {/* Source */}
           <div>
-            <h3 className="text-[11px] tracking-[0.07em] uppercase text-faint font-semibold mb-2">
+            <h3 className="text-[11px] tracking-[0.08em] uppercase text-ios-tertiary font-semibold mb-2">
               Where This Came From
             </h3>
-            <div className="flex items-center gap-2 text-[13px] text-jade">
+            <div className="flex items-center gap-2 text-[14px] text-jade">
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
@@ -177,15 +177,15 @@ export default function PolicyAnalyzer() {
 
           {/* Confidence */}
           <div>
-            <h3 className="text-[11px] tracking-[0.07em] uppercase text-faint font-semibold mb-2">
+            <h3 className="text-[11px] tracking-[0.08em] uppercase text-ios-tertiary font-semibold mb-2">
               Confidence Level
             </h3>
-            <p className="text-[13.5px] font-medium">{result.confidence}</p>
+            <p className="text-[15px] font-medium text-ios-label">{result.confidence}</p>
           </div>
 
           {/* Disclaimer */}
-          <div className="bg-amber-soft border border-amber/20 rounded-[10px] px-4 py-3">
-            <p className="text-[12.5px] text-[#734710] leading-relaxed">
+          <div className="bg-amber-soft border ios-hairline border-amber/20 rounded-ios-xs px-4 py-3">
+            <p className="text-[14px] text-[#734710] leading-relaxed">
               ⚠️ {result.disclaimer}
             </p>
           </div>
@@ -193,7 +193,7 @@ export default function PolicyAnalyzer() {
           {/* Reset button */}
           <button
             onClick={() => setResult(null)}
-            className="w-full px-4 py-3 bg-jade text-white rounded-[10px] font-semibold text-[14px] hover:bg-jade-deep transition-all"
+            className="w-full px-4 py-3 bg-jade text-white rounded-ios-xs font-semibold text-[16px] hover:bg-jade-deep transition-all active:scale-press"
           >
             Analyze Another Policy
           </button>
@@ -203,18 +203,18 @@ export default function PolicyAnalyzer() {
   }
 
   return (
-    <div className="bg-surface border border-line rounded shadow">
+    <div className="bg-ios-card border ios-hairline border-ios-separator rounded-ios shadow-ios overflow-hidden">
       <div className="px-6 py-8">
-        <h3 className="font-display font-bold text-[20px] tracking-tight mb-2">
+        <h3 className="font-display font-bold text-[22px] tracking-tight text-ios-label mb-2">
           Analyze a Policy
         </h3>
-        <p className="text-[13.5px] text-muted mb-6">
+        <p className="text-[15px] text-ios-secondary mb-6 leading-relaxed">
           Upload a policy document (PDF or image) or pick a built-in sample to
           see coverage details for acupuncture services.
         </p>
 
         {/* Upload Area */}
-        <div className="border-2 border-dashed border-line rounded-[12px] p-8 text-center mb-6 hover:border-jade hover:bg-jade-tint/30 transition-all cursor-pointer">
+        <div className="border-2 border-dashed border-ios-separator rounded-ios-sm p-10 text-center mb-6 hover:border-jade hover:bg-jade-tint/30 transition-all cursor-pointer">
           <input
             type="file"
             accept=".pdf,image/*"
@@ -231,17 +231,17 @@ export default function PolicyAnalyzer() {
               fill="none"
               stroke="currentColor"
               strokeWidth="1.6"
-              className="w-12 h-12 text-muted"
+              className="w-14 h-14 text-ios-secondary"
             >
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
               <polyline points="17 8 12 3 7 8" />
               <line x1="12" y1="3" x2="12" y2="15" />
             </svg>
             <div>
-              <p className="font-semibold text-[14px] text-ink mb-1">
+              <p className="font-semibold text-[16px] text-ios-label mb-1">
                 Click to upload a policy
               </p>
-              <p className="text-[12.5px] text-muted">
+              <p className="text-[14px] text-ios-tertiary">
                 PDF or image files accepted
               </p>
             </div>
@@ -250,7 +250,7 @@ export default function PolicyAnalyzer() {
 
         {/* Sample Policies */}
         <div>
-          <p className="text-[13px] text-muted mb-3 text-center">
+          <p className="text-[14px] text-ios-secondary mb-3 text-center">
             Or pick a built-in sample:
           </p>
           <div className="flex flex-col gap-2">
@@ -258,7 +258,7 @@ export default function PolicyAnalyzer() {
               <button
                 key={sample.key}
                 onClick={() => handleSampleSelect(sample.key)}
-                className="px-4 py-3 border border-line rounded-[10px] text-[13.5px] font-medium text-ink hover:border-jade hover:bg-jade-tint transition-all text-left flex items-center justify-between"
+                className="px-4 py-3.5 border ios-hairline border-ios-separator rounded-ios-xs text-[15px] font-medium text-ios-label hover:border-jade hover:bg-jade-tint transition-all text-left flex items-center justify-between active:scale-press"
               >
                 <span>{sample.label}</span>
                 <svg
@@ -267,7 +267,7 @@ export default function PolicyAnalyzer() {
                   stroke="currentColor"
                   strokeWidth="2"
                   strokeLinecap="round"
-                  className="w-4 h-4 text-muted"
+                  className="w-4 h-4 text-ios-secondary"
                 >
                   <path d="M9 18l6-6-6-6" />
                 </svg>
