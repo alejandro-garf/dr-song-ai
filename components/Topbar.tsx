@@ -9,9 +9,12 @@ export default function Topbar() {
 
   return (
     <div
-      className="sticky top-0 z-20 ios-frosted border-b ios-hairline border-ios-separator px-6 py-4 flex items-center gap-5"
+      className="sticky top-0 z-20 px-6 py-4 flex items-center gap-5 border-b border-[#D1D1D6]/50"
       style={{
-        boxShadow: '0 1px 0 rgba(255,255,255,0.5), 0 1px 3px rgba(0,0,0,0.04)'
+        background: 'rgba(255, 255, 255, 0.8)',
+        backdropFilter: 'blur(40px) saturate(180%)',
+        WebkitBackdropFilter: 'blur(40px) saturate(180%)',
+        boxShadow: '0 1px 0 rgba(255,255,255,0.8), 0 1px 5px rgba(0,0,0,0.06)'
       }}
     >
       {/* Date */}

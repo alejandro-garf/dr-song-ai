@@ -10,7 +10,7 @@ const config: Config = {
     extend: {
       colors: {
         // iOS system colors
-        "ios-bg": "#EFEFF4",
+        "ios-bg": "#E5E5EA",
         "ios-card": "#FFFFFF",
         "ios-label": "#000000",
         "ios-secondary": "#3C3C43",

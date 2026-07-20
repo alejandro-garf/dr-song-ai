@@ -43,14 +43,20 @@ export default function Sidebar() {
 
   return (
     <aside
-      className="bg-ios-card border-r ios-hairline border-ios-separator flex flex-col p-6"
+      className="flex flex-col p-6 border-r border-[#D1D1D6]"
       style={{
-        boxShadow: 'inset -1px 0 0 rgba(0,0,0,0.04), 4px 0 16px rgba(0,0,0,0.04)'
+        background: 'linear-gradient(180deg, #FAFAFA 0%, #F5F5F7 100%)',
+        boxShadow: '2px 0 12px rgba(0,0,0,0.08)'
       }}
     >
       {/* Brand */}
-      <div className="flex items-center gap-3 px-2 pb-6 border-b ios-hairline border-ios-separator">
-        <div className="w-10 h-10 rounded-ios-xs flex-none bg-gradient-to-br from-jade to-jade-deep grid place-items-center shadow-[0_2px_8px_rgba(0,0,0,0.12)]">
+      <div className="flex items-center gap-3 px-2 pb-6 border-b border-[#D1D1D6]/50">
+        <div
+          className="w-11 h-11 rounded-xl flex-none bg-gradient-to-br from-jade via-jade to-jade-deep grid place-items-center"
+          style={{
+            boxShadow: '0 4px 12px rgba(31, 92, 77, 0.3), 0 2px 4px rgba(0,0,0,0.1), inset 0 1px 0 rgba(255,255,255,0.2)'
+          }}
+        >
           <svg viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" className="w-5 h-5">
             <path d="M12 3v18"/>
             <path d="M12 3l3.5 3.5M12 3L8.5 6.5"/>
@@ -59,7 +65,7 @@ export default function Sidebar() {
           </svg>
         </div>
         <div>
-          <div className="font-display font-bold text-[20px] text-ios-label tracking-tight leading-none">
+          <div className="font-display font-bold text-[22px] tracking-tight leading-none bg-gradient-to-r from-[#1a1a1a] to-[#3a3a3a] bg-clip-text text-transparent">
             Dr.SongAI
           </div>
         </div>
@@ -74,15 +80,15 @@ export default function Sidebar() {
               key={item.href}
               href={item.href}
               className={`
-                group flex items-center gap-3 px-4 py-3 rounded-ios-sm
-                text-[17px] font-medium transition-all active:scale-press
+                group flex items-center gap-3 px-4 py-3 rounded-xl
+                text-[16px] font-semibold transition-all active:scale-[0.98]
                 ${isActive
-                  ? "bg-jade/10 text-jade shadow-sm"
-                  : "text-ios-label hover:bg-ios-fill"
+                  ? "bg-jade text-white"
+                  : "text-[#1C1C1E] hover:bg-black/5"
                 }
               `}
               style={isActive ? {
-                boxShadow: 'inset 0 1px 2px rgba(31, 92, 77, 0.08), 0 1px 2px rgba(31, 92, 77, 0.06)'
+                boxShadow: '0 2px 8px rgba(31, 92, 77, 0.4), inset 0 1px 0 rgba(255,255,255,0.15)'
               } : undefined}
             >
               {item.icon}
@@ -101,11 +107,17 @@ export default function Sidebar() {
       <div className="flex-1" />
 
       {/* Demo tag */}
-      <div className="bg-amber/10 border border-amber/20 rounded-ios-sm px-4 py-3 text-[13px] text-amber leading-relaxed">
-        <strong className="font-semibold block text-[14px] mb-1">
+      <div
+        className="rounded-xl px-4 py-3 text-[13px] leading-relaxed border border-amber/30"
+        style={{
+          background: 'linear-gradient(135deg, rgba(255, 200, 87, 0.12) 0%, rgba(255, 179, 64, 0.08) 100%)',
+          boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.5)'
+        }}
+      >
+        <strong className="font-bold block text-[14px] mb-1 text-amber">
           Prototype · Synthetic data
         </strong>
-        No real patients or PHI. Every record is fabricated for demonstration.
+        <span className="text-[#8B6914]">No real patients or PHI. Every record is fabricated for demonstration.</span>
       </div>
     </aside>
   );

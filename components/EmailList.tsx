@@ -59,9 +59,9 @@ export default function EmailList({ onSelectEmail, selectedEmailId, filter }: Em
 
   return (
     <div
-      className="bg-ios-card border ios-hairline border-ios-separator rounded-ios overflow-hidden"
+      className="bg-white rounded-2xl overflow-hidden border border-black/5"
       style={{
-        boxShadow: '0 2px 10px rgba(0,0,0,0.08), 0 1px 3px rgba(0,0,0,0.06), inset 0 0 0 0.5px rgba(255,255,255,0.5)'
+        boxShadow: '0 8px 24px rgba(0,0,0,0.12), 0 2px 6px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.9)'
       }}
     >
       <div className="flex flex-col">

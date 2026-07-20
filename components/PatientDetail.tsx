@@ -53,8 +53,13 @@ function ProgressBar({
 export default function PatientDetail({ patient }: PatientDetailProps) {
   if (!patient) {
     return (
-      <div className="bg-ios-card border ios-hairline border-ios-separator rounded-ios shadow-ios sticky top-[90px]">
-        <div className="px-6 py-12 text-center text-ios-tertiary">
+      <div
+        className="bg-white rounded-2xl sticky top-[90px] border border-black/5"
+        style={{
+          boxShadow: '0 12px 32px rgba(0,0,0,0.12), 0 4px 8px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.9)'
+        }}
+      >
+        <div className="px-6 py-16 text-center text-[#8E8E93]">
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -85,13 +90,13 @@ export default function PatientDetail({ patient }: PatientDetailProps) {
 
   return (
     <div
-      className="bg-ios-card border ios-hairline border-ios-separator rounded-ios sticky top-[90px] overflow-hidden"
+      className="bg-white rounded-2xl sticky top-[90px] overflow-hidden border border-black/5"
       style={{
-        boxShadow: '0 4px 16px rgba(0,0,0,0.1), 0 2px 4px rgba(0,0,0,0.06), inset 0 0 0 0.5px rgba(255,255,255,0.5)'
+        boxShadow: '0 12px 32px rgba(0,0,0,0.15), 0 4px 8px rgba(0,0,0,0.1), inset 0 1px 0 rgba(255,255,255,0.9)'
       }}
     >
       {/* Header */}
-      <div className="px-5 py-5 border-b ios-hairline border-ios-separator bg-gradient-to-b from-white to-[#FAFAFA]">
+      <div className="px-6 py-5 border-b border-black/5 bg-gradient-to-b from-white via-white to-gray-50/30">
         <div className="flex justify-between items-start gap-3 mb-3">
           <div>
             <h2 className="font-display font-bold text-[22px] tracking-tight text-ios-label">

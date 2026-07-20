@@ -59,9 +59,14 @@ export default function PolicyAnalyzer() {
 
   if (analyzing) {
     return (
-      <div className="bg-ios-card border ios-hairline border-ios-separator rounded-ios shadow-ios p-14 text-center">
-        <div className="w-12 h-12 border-4 border-jade border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-        <p className="text-ios-secondary text-[15px]">Analyzing policy...</p>
+      <div
+        className="bg-white rounded-2xl p-16 text-center border border-black/5"
+        style={{
+          boxShadow: '0 12px 32px rgba(0,0,0,0.12), 0 4px 8px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.9)'
+        }}
+      >
+        <div className="w-14 h-14 border-4 border-jade border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+        <p className="text-[#636366] text-[16px] font-medium">Analyzing policy...</p>
       </div>
     );
   }
@@ -70,14 +75,14 @@ export default function PolicyAnalyzer() {
     const verdict = verdictStyles[result.verdict];
     return (
       <div
-        className="bg-ios-card border ios-hairline border-ios-separator rounded-ios overflow-hidden"
+        className="bg-white rounded-2xl overflow-hidden border border-black/5"
         style={{
-          boxShadow: '0 4px 16px rgba(0,0,0,0.1), 0 2px 4px rgba(0,0,0,0.06), inset 0 0 0 0.5px rgba(255,255,255,0.5)'
+          boxShadow: '0 12px 32px rgba(0,0,0,0.15), 0 4px 8px rgba(0,0,0,0.1), inset 0 1px 0 rgba(255,255,255,0.9)'
         }}
       >
         {/* Header */}
-        <div className="px-6 py-5 border-b ios-hairline border-ios-separator bg-gradient-to-b from-white to-[#FAFAFA]">
-          <h2 className="font-display font-bold text-[24px] tracking-tight text-ios-label mb-3">
+        <div className="px-6 py-6 border-b border-black/5 bg-gradient-to-b from-white via-white to-gray-50/30">
+          <h2 className="font-display font-bold text-[26px] tracking-tight text-[#1C1C1E] mb-3">
             {result.planName}
           </h2>
           <div
@@ -209,9 +214,9 @@ export default function PolicyAnalyzer() {
 
   return (
     <div
-      className="bg-ios-card border ios-hairline border-ios-separator rounded-ios overflow-hidden"
+      className="bg-white rounded-2xl overflow-hidden border border-black/5"
       style={{
-        boxShadow: '0 4px 16px rgba(0,0,0,0.1), 0 2px 4px rgba(0,0,0,0.06), inset 0 0 0 0.5px rgba(255,255,255,0.5)'
+        boxShadow: '0 12px 32px rgba(0,0,0,0.12), 0 4px 8px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.9)'
       }}
     >
       <div className="px-6 py-8">
