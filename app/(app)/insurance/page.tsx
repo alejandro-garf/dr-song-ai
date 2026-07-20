@@ -1,4 +1,13 @@
+"use client";
+
+import { useState } from "react";
+import SuggestedQuestions from "@/components/SuggestedQuestions";
+import ChatInterface from "@/components/ChatInterface";
+import { getSuggestedQuestions } from "@/lib/knowledge";
+
 export default function InsurancePage() {
+  const suggestedQuestions = getSuggestedQuestions();
+
   return (
     <div>
       <div className="mb-5">
@@ -6,27 +15,22 @@ export default function InsurancePage() {
           Insurance assistant
         </h1>
         <p className="text-faint text-[13.5px] mt-1">
-          Decision support chat — feature coming soon
+          Grounded in payer policies &amp; billing rules. Answers cite their
+          source — this is decision support, not automation.
         </p>
       </div>
 
-      <div className="bg-surface border border-line rounded-sm p-12 text-center text-muted">
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          className="w-12 h-12 mx-auto mb-4 text-line"
-        >
-          <path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/>
-          <path d="M9.5 12l1.8 1.8L15 10"/>
-        </svg>
-        <p className="font-semibold text-ink text-[14px] mb-1">
-          Insurance assistant placeholder
-        </p>
-        <p className="text-[13px]">
-          Coverage questions with cited sources will be built here
-        </p>
+      <div className="grid grid-cols-[250px_minmax(0,1fr)] gap-5 items-start h-[calc(100vh-220px)] min-h-[480px]">
+        <SuggestedQuestions
+          questions={suggestedQuestions}
+          onSelectQuestion={(q) => {
+            // Trigger chat by dispatching a custom event
+            window.dispatchEvent(
+              new CustomEvent("ask-question", { detail: q })
+            );
+          }}
+        />
+        <ChatInterface />
       </div>
     </div>
   );

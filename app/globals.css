@@ -39,3 +39,13 @@
 ::-webkit-scrollbar-thumb:hover {
   @apply bg-[#BDC5BF];
 }
+
+/* Typing indicator animation */
+@keyframes blink {
+  0%, 60%, 100% {
+    opacity: 0.3;
+  }
+  30% {
+    opacity: 1;
+  }
+}
