@@ -55,7 +55,7 @@ export default function Sidebar() {
         </div>
         <div>
           <div className="font-display font-bold text-[19px] text-white tracking-tight leading-none">
-            Meridian
+            Dr.SongAI
           </div>
           <div className="text-[11px] text-[#8FB0A4] mt-[2px]">
             Riverbend Acupuncture

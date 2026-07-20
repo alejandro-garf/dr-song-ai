@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Meridian — Dr. Song Clinic Portal",
+  title: "Dr.SongAI — Clinic Portal",
   description: "Practice management portal for Riverbend Acupuncture",
 };
 
