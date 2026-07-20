@@ -13,17 +13,67 @@
   }
 
   body {
-    @apply text-[14px] leading-relaxed;
+    @apply text-[17px] leading-relaxed bg-ios-bg text-ios-label;
+    font-feature-settings: "kern";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   button {
     @apply cursor-pointer border-none bg-transparent;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* iOS safe area support */
+  @supports (padding: env(safe-area-inset-top)) {
+    body {
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
   }
 }
 
 @layer utilities {
   .mono {
     @apply font-mono tabular-nums;
+  }
+
+  /* iOS frosted glass effect */
+  .ios-frosted {
+    background: rgba(242, 242, 247, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .ios-frosted-dark {
+    background: rgba(28, 28, 30, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  /* iOS hairline separator */
+  .ios-hairline {
+    border-width: 0.5px;
+  }
+
+  /* Press effect for buttons */
+  .active\:scale-press:active {
+    transform: scale(0.97);
+    transition: transform 0.1s ease-out;
+  }
+
+  /* iOS card style */
+  .ios-card {
+    @apply bg-ios-card rounded-ios shadow-ios;
+  }
+
+  /* iOS grouped list */
+  .ios-list-group {
+    @apply bg-ios-card rounded-ios overflow-hidden;
+  }
+
+  .ios-list-item {
+    @apply px-4 py-3 border-b ios-hairline border-ios-separator last:border-b-0;
   }
 }
 
@@ -33,11 +83,11 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-[#D2D8D3] rounded-[20px] border-[3px] border-paper;
+  @apply bg-ios-secondary/30 rounded-[20px] border-[3px] border-ios-bg;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  @apply bg-[#BDC5BF];
+  @apply bg-ios-secondary/40;
 }
 
 /* Typing indicator animation */
@@ -47,5 +97,28 @@
   }
   30% {
     opacity: 1;
+  }
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* iOS large title effect */
+@keyframes shrink-title {
+  from {
+    font-size: 34px;
+    font-weight: 700;
+  }
+  to {
+    font-size: 17px;
+    font-weight: 600;
   }
 }
